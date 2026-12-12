@@ -6,7 +6,6 @@ public class SimpleEnemy : MonoBehaviour
     [SerializeField] private SimplePlayer Player;
 
     private bool isDead;
-    private bool isAttacking;
     public void Die()
     {
         if (isDead)
