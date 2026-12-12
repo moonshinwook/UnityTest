@@ -1,0 +1,6 @@
+Assets/Models\AN_JogBwd.FBX PASS: mapping/reference persisted after 2 reimports; sampled source and both target models.
+Assets/Models\AN_JogFwd.FBX PASS: mapping/reference persisted after 2 reimports; sampled source and both target models.
+Assets/Models\AN_JogLeftL.FBX PASS: mapping/reference persisted after 2 reimports; sampled source and both target models.
+Assets/Models\AN_JogLeftR.FBX PASS: mapping/reference persisted after 2 reimports; sampled source and both target models.
+Assets/Models\AN_JogRightL.FBX PASS: mapping/reference persisted after 2 reimports; sampled source and both target models.
+Assets/Models\AN_JogRightR.FBX PASS: mapping/reference persisted after 2 reimports; sampled source and both target models.

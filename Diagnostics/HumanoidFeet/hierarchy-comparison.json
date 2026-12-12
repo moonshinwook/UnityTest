@@ -1,0 +1,68 @@
+[
+  {
+    "path": "Assets/SK_Mannequin.FBX",
+    "count": 70,
+    "mismatches": []
+  },
+  {
+    "path": "Assets/Unity SK_Mannequin 1.fbx",
+    "count": 97,
+    "mismatches": [
+      "index_03_l_end",
+      "middle_03_l_end",
+      "pinky_03_l_end",
+      "ring_03_l_end",
+      "thumb_03_l_end",
+      "lowerarm_twist_01_l_end",
+      "upperarm_twist_01_l_end",
+      "index_03_r_end",
+      "middle_03_r_end",
+      "pinky_03_r_end",
+      "ring_03_r_end",
+      "thumb_03_r_end",
+      "lowerarm_twist_01_r_end",
+      "upperarm_twist_01_r_end",
+      "head_end",
+      "calf_twist_01_l_end",
+      "ball_l_end",
+      "thigh_twist_01_l_end",
+      "calf_twist_01_r_end",
+      "ball_r_end",
+      "thigh_twist_01_r_end",
+      "ik_foot_l_end",
+      "ik_foot_r_end",
+      "ik_hand_l_end",
+      "ik_hand_r_end"
+    ]
+  },
+  {
+    "path": "Assets/Animation/Walk/AN_JogBwd.FBX",
+    "count": 68,
+    "mismatches": []
+  },
+  {
+    "path": "Assets/Animation/Walk/AN_JogFwd.FBX",
+    "count": 68,
+    "mismatches": []
+  },
+  {
+    "path": "Assets/Animation/Walk/AN_JogLeftL.FBX",
+    "count": 68,
+    "mismatches": []
+  },
+  {
+    "path": "Assets/Animation/Walk/AN_JogLeftR.FBX",
+    "count": 68,
+    "mismatches": []
+  },
+  {
+    "path": "Assets/Animation/Walk/AN_JogRightL.FBX",
+    "count": 68,
+    "mismatches": []
+  },
+  {
+    "path": "Assets/Animation/Walk/AN_JogRightR.FBX",
+    "count": 68,
+    "mismatches": []
+  }
+]

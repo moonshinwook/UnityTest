@@ -1,0 +1,50 @@
+[
+  {
+    "path": "Assets/Animation/Walk/AN_JogBwd.FBX.meta",
+    "rightToesAdded": false,
+    "rotation": "{x: -0.005885751, y: -0.031991288, z: -0.07035477, w: 0.9969916}",
+    "fbxSHA256": "ac0acf39666ee0e6ba4391ccd39dceb343bd562988327a93b06b9488d21838e5",
+    "beforeSHA256": "c158c07849dc59d8a7e4203a7635dca9ad2843da41958ebbd535cc069cef3300",
+    "afterSHA256": "68790005d7c66b0645fd73f67e09ca4965b7f949d10170ce58f6910a833773a1"
+  },
+  {
+    "path": "Assets/Animation/Walk/AN_JogFwd.FBX.meta",
+    "rightToesAdded": false,
+    "rotation": "{x: -0.005885751, y: -0.031991288, z: -0.07035477, w: 0.9969916}",
+    "fbxSHA256": "00f9b9d1dc0750b54126741edf91758ca826093879d1abfd4b26f46ce5b5be26",
+    "beforeSHA256": "f15c2b7dfdf7d741f6097e2cd39c63b7fc7c911cd63fb60ea5f48e0014d993b6",
+    "afterSHA256": "1bfb3486533bbb76a2680acf48a584dc4ecc4db5d5fa11c84e3814ff60f916e7"
+  },
+  {
+    "path": "Assets/Animation/Walk/AN_JogLeftL.FBX.meta",
+    "rightToesAdded": true,
+    "rotation": "{x: -0.005885751, y: -0.031991288, z: -0.07035477, w: 0.9969916}",
+    "fbxSHA256": "76bde762e19107b0717e9cc7649a5375a083b44b81f4f777a939864d0f53173c",
+    "beforeSHA256": "90666e943750f3e4e505bf41d5ae7bc89a1d813b8883e17ae1ccec27e9eef374",
+    "afterSHA256": "0bf8240c41829309a3d0ab024d131763dfae4e4c5e9c02583dd4329a7792b3ff"
+  },
+  {
+    "path": "Assets/Animation/Walk/AN_JogLeftR.FBX.meta",
+    "rightToesAdded": true,
+    "rotation": "{x: -0.005885751, y: -0.031991288, z: -0.07035477, w: 0.9969916}",
+    "fbxSHA256": "5677621cbec13ef7a9d7e259f8c2da0d34331b56d47d7f8274bd7c7e1fcfbae3",
+    "beforeSHA256": "3199a5e4af6eb35df0b5501d8fa284e568507a5d2dfe898d077a367e01b1bfd5",
+    "afterSHA256": "1b8fbfd90a02ed47be4431e8beff926e76c65fd2f877f1eb265d0cc4312c611d"
+  },
+  {
+    "path": "Assets/Animation/Walk/AN_JogRightL.FBX.meta",
+    "rightToesAdded": true,
+    "rotation": "{x: -0.005885751, y: -0.031991288, z: -0.07035477, w: 0.9969916}",
+    "fbxSHA256": "60df7ec2f701d6217b7eeb63a7e0b2101915cec8d08a1a724d5ed89a0ca65b42",
+    "beforeSHA256": "9c37438ac18db09badffbab02ff4d8804bebe8cd8c98fa44124550bdfc38ea3e",
+    "afterSHA256": "67254e7401be198ca551f53cc0551898fc0e6f8ba05b627802c4b9823a584871"
+  },
+  {
+    "path": "Assets/Animation/Walk/AN_JogRightR.FBX.meta",
+    "rightToesAdded": true,
+    "rotation": "{x: -0.005885751, y: -0.031991288, z: -0.07035477, w: 0.9969916}",
+    "fbxSHA256": "fc6c38fc98f905fdbf69b15b35caba021bac68252919f0efde88b75254b25818",
+    "beforeSHA256": "d9220947099d4f7627d4c5dafddfbdf1ec6669a163090dbaad9616f14368ac9a",
+    "afterSHA256": "7255176de77043c3919ba2fbfaec28f6113727b03d77eb68ccd3f4298cf70fed"
+  }
+]

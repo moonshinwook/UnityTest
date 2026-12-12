@@ -1,0 +1,32 @@
+[
+  {
+    "path": "Assets/Animation/Walk/AN_JogBwd.FBX",
+    "fbxUnchanged": true,
+    "metaMatchesApplied": true
+  },
+  {
+    "path": "Assets/Animation/Walk/AN_JogFwd.FBX",
+    "fbxUnchanged": true,
+    "metaMatchesApplied": true
+  },
+  {
+    "path": "Assets/Animation/Walk/AN_JogLeftL.FBX",
+    "fbxUnchanged": true,
+    "metaMatchesApplied": true
+  },
+  {
+    "path": "Assets/Animation/Walk/AN_JogLeftR.FBX",
+    "fbxUnchanged": true,
+    "metaMatchesApplied": true
+  },
+  {
+    "path": "Assets/Animation/Walk/AN_JogRightL.FBX",
+    "fbxUnchanged": true,
+    "metaMatchesApplied": true
+  },
+  {
+    "path": "Assets/Animation/Walk/AN_JogRightR.FBX",
+    "fbxUnchanged": true,
+    "metaMatchesApplied": true
+  }
+]

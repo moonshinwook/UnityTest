@@ -1,0 +1,65 @@
+Humanoid foot retargeting investigation — Test — 2026-12-10
+Workspace: C:/Users/user/Test (16cb041efbfb4b3a9a5277a0)
+Unity: 6000.1.10f1
+
+CONFIRMED CAUSE
+The walking FBX ModelImporter humanDescription.skeleton reference rotation for foot_r is inconsistent with the actual source FBX resting foot transform. This is a source Avatar reference-pose problem. Correcting this field alone (Fwd/Bwd already have RightToes) removes the gross twist in controlled Unity sampling/rendering.
+This does not establish how the incorrect reference pose was originally created. Auto-mapping or prior manual configuration cannot be distinguished from current files.
+
+ASSETS AND TARGETS
+BS_Walk references AN_JogFwd, AN_JogBwd, AN_JogLeftR, AN_JogRightR and PlayerIdle.
+Also investigated AN_JogLeftL and AN_JogRightL, which contain the same category of reference-pose error.
+SampleScene player and enemy model instances reference Unity SK_Mannequin 1.fbx. SK_Mannequin.FBX is the other model compared.
+Models and walking clips use Humanoid (animationType 3), Create From This Model (avatarSetup 1). No Copy From Other Avatar applied.
+
+ACTUAL SOURCE BONES
+Binary FBX Objects/Connections were parsed. Each inspected walking FBX and both models contains exactly one ball_r; it is a LimbNode under foot_r under calf_r under thigh_r under pelvis. It is not ik_foot_r. Left chain is corresponding _l chain.
+Source foot_l and foot_r default FBX Euler rotations are approximately (-0.4154, 3.7049, 8.0596) degrees; left/right upper-leg axes differ legitimately. No arbitrary mirrored Euler correction was used.
+Leg/foot scales are approximately 1 (floating-point rounding differences). No negative foot scale found in inspected transforms.
+Core leg hierarchy agrees. Unity SK_Mannequin 1 adds end bones; model counts differ (70 / 97 vs walking 68). Wholesale sourceAvatar copying was avoided.
+Source-bones.json and hierarchy-comparison.json contain original observations.
+AN_JogFwd right-foot raw animation curves are finite and modest: X -1.713..3.982, Y -5.983..10.169, Z -8.092..26.432 degrees. The gross static twist is not present in those raw rotations.
+
+MINIMAL CHANGES
+Assets/Animation/Walk/AN_JogBwd.FBX.meta: replace only skeleton foot_r.rotation with {x: -0.005885751, y: -0.031991288, z: -0.07035477, w: 0.9969916}; preserve existing RightToes mapping.
+Assets/Animation/Walk/AN_JogFwd.FBX.meta: replace only skeleton foot_r.rotation with {x: -0.005885751, y: -0.031991288, z: -0.07035477, w: 0.9969916}; preserve existing RightToes mapping.
+Assets/Animation/Walk/AN_JogLeftL.FBX.meta: replace only skeleton foot_r.rotation with {x: -0.005885751, y: -0.031991288, z: -0.07035477, w: 0.9969916}; add ball_r -> RightToes mapping.
+Assets/Animation/Walk/AN_JogLeftR.FBX.meta: replace only skeleton foot_r.rotation with {x: -0.005885751, y: -0.031991288, z: -0.07035477, w: 0.9969916}; add ball_r -> RightToes mapping.
+Assets/Animation/Walk/AN_JogRightL.FBX.meta: replace only skeleton foot_r.rotation with {x: -0.005885751, y: -0.031991288, z: -0.07035477, w: 0.9969916}; add ball_r -> RightToes mapping.
+Assets/Animation/Walk/AN_JogRightR.FBX.meta: replace only skeleton foot_r.rotation with {x: -0.005885751, y: -0.031991288, z: -0.07035477, w: 0.9969916}; add ball_r -> RightToes mapping.
+Replacement quaternion was obtained from a nonanimated Generic import of the same source FBX in the isolated lab, not an arbitrary angle or a different character Avatar.
+All other bone reference rotations, animation curves, FBX binary contents, target Avatar metadata, movement code, colliders, Root Motion and Foot IK settings are unchanged.
+
+POSTPROCESSORS
+Searched Assets, Packages and Library/PackageCache C# for ModelImporter mapping/pose writes. No humanDescription/sourceAvatar write found. Fab importer handles material/texture assignments; URP ModelPostprocessor adds camera/light data. No identified custom mapping overwrite.
+This scan does not prove behavior of unavailable external/binary processors.
+
+VERIFICATION
+Unity isolated project: Diagnostics/HumanoidFeet/UnityLab; original project was not closed or switched.
+Compared same clips at normalized times 0, .25, .5, .75 with Generic reference, source Humanoid Avatar and Unity SK_Mannequin 1 target.
+Rendered target at time 0 from above and below before/after; actual PNGs in renders/. All six reviewed; gross right-foot sideways twist improved. Renders use neutral materials and a foot-centered camera, not original scene lighting.
+Final exact applied metadata was copied to lab, imported twice, and sampled on the source model plus both target models. All six retained foot_r reference and ball_r mapping. See final-validation.txt.
+No interactive main-project Inspector preview or continuous in-game cycle was validated.
+
+MEASUREMENTS
+Numbers below are angular differences between same-name local foot quaternion and Generic sample, not absolute anatomical error or proof of perfect retargeting.
+AN_JogBwd.FBX: frame 0 source 73.89 -> 0.93 deg; target 109.64 -> 0.93 deg.
+AN_JogFwd.FBX: frame 0 source 73.89 -> 0.93 deg; target 109.64 -> 0.93 deg.
+AN_JogLeftL.FBX: frame 0 source 71.12 -> 12.27 deg; target 99.18 -> 12.27 deg.
+AN_JogLeftR.FBX: frame 0 source 101.03 -> 15.05 deg; target 122.52 -> 15.04 deg.
+AN_JogRightL.FBX: frame 0 source 71.12 -> 12.27 deg; target 99.18 -> 12.27 deg.
+AN_JogRightR.FBX: frame 0 source 107.10 -> 16.00 deg; target 127.33 -> 15.99 deg.
+
+REMAINING LIMITATIONS
+Some lateral clips retain approximately 12-19 degree right-foot differences at sampled times; left-foot pose differences also pre-exist (particularly LeftL/RightL). They were not globally corrected because changing unrelated pose fields is not justified by this focused fix.
+Do not interpret a valid green Avatar as full visual validation. Imported FBXs still emit animation import warnings; batch log does not expand the messages.
+Idle/Assassination/Choke full retargeting was not validated or modified. If the reported symptom refers to one of those, provide exact clip and preview target/time.
+Exact user-reported clip name was not supplied; AN_JogFwd independently reproduced the reported first-frame problem.
+
+RECOVERY
+Backup/ contains original six FBX files and .meta files. To revert, close Unity or stop auto-refresh and restore only the matching Backup/*.FBX.meta into Assets/Animation/Walk. Preserve any subsequent edits before restoring.
+FBX hashes and before/after metadata hashes are in changes.json. integrity.json confirms all original FBX binaries are unchanged.
+UnityLab is an isolated disposable test project outside Assets; it is not a production game-code change.
+
+REFERENCE
+Unity ModelImporter humanDescription/sourceAvatar documentation: https://docs.unity.com/en-us/engine/6000.0/script-reference/unityeditor/modelimporter

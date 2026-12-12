@@ -1,0 +1,818 @@
+[
+  {
+    "clip": "AN_JogBwd.FBX",
+    "bone": "foot_l",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 7.98822575482341,
+        "after-source": 5.607422977872513,
+        "before-target": 12.757337547937984,
+        "after-target": 6.331622706713867
+      },
+      {
+        "t": "0.25",
+        "before-source": 9.560469259960255,
+        "after-source": 7.256594841455385,
+        "before-target": 14.005619603759701,
+        "after-target": 7.26409385047009
+      },
+      {
+        "t": "0.5",
+        "before-source": 5.568285325231418,
+        "after-source": 3.138168535560106,
+        "before-target": 13.068471613049008,
+        "after-target": 3.9040009995646505
+      },
+      {
+        "t": "0.75",
+        "before-source": 9.560440614076457,
+        "after-source": 7.256583536104162,
+        "before-target": 14.005595709649423,
+        "after-target": 7.264098746974229
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogBwd.FBX",
+    "bone": "foot_r",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 73.89301341293114,
+        "after-source": 0.9333744025179982,
+        "before-target": 109.64254414161812,
+        "after-target": 0.934047743722513
+      },
+      {
+        "t": "0.25",
+        "before-source": 69.03663345134754,
+        "after-source": 9.05375187108476,
+        "before-target": 112.26559644103233,
+        "after-target": 8.51732511339646
+      },
+      {
+        "t": "0.5",
+        "before-source": 74.01189128770785,
+        "after-source": 1.0401015335503687,
+        "before-target": 109.26527602972098,
+        "after-target": 1.0385654438318395
+      },
+      {
+        "t": "0.75",
+        "before-source": 69.03670059751204,
+        "after-source": 9.053683593546953,
+        "before-target": 112.26541777229825,
+        "after-target": 8.517380137375149
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogBwd.FBX",
+    "bone": "ball_l",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 0.000004829673078902933,
+        "after-source": 1.2713339634475973,
+        "before-target": 3.142144107569289,
+        "after-target": 0.3529232015435097
+      },
+      {
+        "t": "0.25",
+        "before-source": 1.0138167605505755,
+        "after-source": 0.46362628988723015,
+        "before-target": 3.4170026014606663,
+        "after-target": 0.4635695581140226
+      },
+      {
+        "t": "0.5",
+        "before-source": 0.2763155875055732,
+        "after-source": 1.5504853311628546,
+        "before-target": 3.235398747242909,
+        "after-target": 0.45835322409870943
+      },
+      {
+        "t": "0.75",
+        "before-source": 1.0722901957174011,
+        "after-source": 0.000014080795695456205,
+        "before-target": 2.954512382225989,
+        "after-target": 0.00005949522128665402
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogBwd.FBX",
+    "bone": "ball_r",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 0.000004182619578303746,
+        "after-source": 0.00000800910673140078,
+        "before-target": 0.00039113643484665325,
+        "after-target": 0.00039113643484665325
+      },
+      {
+        "t": "0.25",
+        "before-source": 2.487903634604696,
+        "after-source": 1.2425194086527533,
+        "before-target": 7.0594056512388415,
+        "after-target": 0.3838762353931439
+      },
+      {
+        "t": "0.5",
+        "before-source": 0.11797244519966837,
+        "after-source": 0.11797272055192794,
+        "before-target": 0.11795056873076065,
+        "after-target": 0.11795056873076065
+      },
+      {
+        "t": "0.75",
+        "before-source": 2.4837861802279417,
+        "after-source": 1.2551944740887655,
+        "before-target": 7.02239949145214,
+        "after-target": 0.3760077538415376
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogFwd.FBX",
+    "bone": "foot_l",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 7.988213416865717,
+        "after-source": 5.607394077893212,
+        "before-target": 12.757338494024255,
+        "after-target": 6.331632731495194
+      },
+      {
+        "t": "0.25",
+        "before-source": 9.560480922248662,
+        "after-source": 7.256604989264889,
+        "before-target": 14.005632374935292,
+        "after-target": 7.264119038590998
+      },
+      {
+        "t": "0.5",
+        "before-source": 5.56828542354303,
+        "after-source": 3.1381850960584052,
+        "before-target": 13.068470627261172,
+        "after-target": 3.904021436163894
+      },
+      {
+        "t": "0.75",
+        "before-source": 9.560468622461855,
+        "after-source": 7.256567768144692,
+        "before-target": 14.005625346254453,
+        "after-target": 7.264089817287959
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogFwd.FBX",
+    "bone": "foot_r",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 73.89301341293114,
+        "after-source": 0.9333744025179982,
+        "before-target": 109.64254414161812,
+        "after-target": 0.934047743722513
+      },
+      {
+        "t": "0.25",
+        "before-source": 69.03663345134754,
+        "after-source": 9.05375187108476,
+        "before-target": 112.26559644103233,
+        "after-target": 8.51732511339646
+      },
+      {
+        "t": "0.5",
+        "before-source": 74.01189128770785,
+        "after-source": 1.0401015335503687,
+        "before-target": 109.26527602972098,
+        "after-target": 1.0385654438318395
+      },
+      {
+        "t": "0.75",
+        "before-source": 69.03670059751204,
+        "after-source": 9.053683593546953,
+        "before-target": 112.26541777229825,
+        "after-target": 8.517380137375149
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogFwd.FBX",
+    "bone": "ball_l",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 0.000004182619578303746,
+        "after-source": 1.2713319201718765,
+        "before-target": 3.142144107569289,
+        "after-target": 0.35292533036605495
+      },
+      {
+        "t": "0.25",
+        "before-source": 1.013814806913881,
+        "after-source": 0.46362619203105204,
+        "before-target": 3.4170026014606663,
+        "after-target": 0.46358191758250356
+      },
+      {
+        "t": "0.5",
+        "before-source": 0.2763128312835828,
+        "after-source": 1.5504848655178676,
+        "before-target": 3.235398747242909,
+        "after-target": 0.45837125996688155
+      },
+      {
+        "t": "0.75",
+        "before-source": 1.0722911091485294,
+        "after-source": 0.000008365239156607494,
+        "before-target": 2.95454067610684,
+        "after-target": 0.00004339992707900799
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogFwd.FBX",
+    "bone": "ball_r",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 0.000004182619578303746,
+        "after-source": 0.00000800910673140078,
+        "before-target": 0.00039113643484665325,
+        "after-target": 0.00039113643484665325
+      },
+      {
+        "t": "0.25",
+        "before-source": 2.487903634604696,
+        "after-source": 1.2425194086527533,
+        "before-target": 7.0594056512388415,
+        "after-target": 0.3838762353931439
+      },
+      {
+        "t": "0.5",
+        "before-source": 0.11797244519966837,
+        "after-source": 0.11797272055192794,
+        "before-target": 0.11795056873076065,
+        "after-target": 0.11795056873076065
+      },
+      {
+        "t": "0.75",
+        "before-source": 2.4837861802279417,
+        "after-source": 1.2551944740887655,
+        "before-target": 7.02239949145214,
+        "after-target": 0.3760077538415376
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogLeftL.FBX",
+    "bone": "foot_l",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 41.74503921026081,
+        "after-source": 18.43008199198899,
+        "before-target": 18.172176005915173,
+        "after-target": 19.898478519520182
+      },
+      {
+        "t": "0.25",
+        "before-source": 44.003108214243916,
+        "after-source": 21.39496643035888,
+        "before-target": 20.305518913700073,
+        "after-target": 21.399437973669087
+      },
+      {
+        "t": "0.5",
+        "before-source": 35.82784767041795,
+        "after-source": 13.105272242476255,
+        "before-target": 21.042337404420202,
+        "after-target": 13.921076664815022
+      },
+      {
+        "t": "0.75",
+        "before-source": 44.00310223374958,
+        "after-source": 21.394985047887314,
+        "before-target": 20.30552335682652,
+        "after-target": 21.399454092242937
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogLeftL.FBX",
+    "bone": "foot_r",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 71.11529887737564,
+        "after-source": 12.271275655708806,
+        "before-target": 99.17728316112041,
+        "after-target": 12.273228422851652
+      },
+      {
+        "t": "0.25",
+        "before-source": 69.90158499586457,
+        "after-source": 19.771967163308197,
+        "before-target": 101.7878133979085,
+        "after-target": 19.25432565945055
+      },
+      {
+        "t": "0.5",
+        "before-source": 71.14396625113436,
+        "after-source": 12.19866962919652,
+        "before-target": 99.14830193121348,
+        "after-target": 12.196824581757676
+      },
+      {
+        "t": "0.75",
+        "before-source": 69.90187698269146,
+        "after-source": 19.77189489385263,
+        "before-target": 101.78755266287827,
+        "after-target": 19.254372855982407
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogLeftL.FBX",
+    "bone": "ball_l",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 0.000019618224787421937,
+        "after-source": 2.6835350448990463,
+        "before-target": 3.142127935420201,
+        "after-target": 1.521162537442376
+      },
+      {
+        "t": "0.25",
+        "before-source": 0.8896691865131562,
+        "after-source": 0.46361799571669193,
+        "before-target": 3.473519377999842,
+        "after-target": 0.4635695581140226
+      },
+      {
+        "t": "0.5",
+        "before-source": 0.25576216581748756,
+        "after-source": 3.3788201527088315,
+        "before-target": 3.220530987535612,
+        "after-target": 1.967084718527318
+      },
+      {
+        "t": "0.75",
+        "before-source": 0.9050740318067492,
+        "after-source": 0.000009956626120759427,
+        "before-target": 3.011039095626327,
+        "after-target": 0.00004339992707900799
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogLeftL.FBX",
+    "bone": "ball_r",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 0,
+        "after-source": 0.000014080795695456205,
+        "before-target": 0.00039113643484665325,
+        "after-target": 0.00039253537489105245
+      },
+      {
+        "t": "0.25",
+        "before-source": 4.010714275666845,
+        "after-source": 0.9141238327000024,
+        "before-target": 4.010673897454183,
+        "after-target": 0.3252947358318974
+      },
+      {
+        "t": "0.5",
+        "before-source": 0.11796855983687227,
+        "after-source": 0.11795486911214066,
+        "before-target": 0.11795056873076065,
+        "after-target": 0.11792677370218196
+      },
+      {
+        "t": "0.75",
+        "before-source": 3.9634306434903994,
+        "after-source": 0.8682453265588121,
+        "before-target": 3.9633871408834223,
+        "after-target": 0.3327479372776505
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogLeftR.FBX",
+    "bone": "foot_l",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 4.376821373174708,
+        "after-source": 3.2873442318549295,
+        "before-target": 11.954366455007772,
+        "after-target": 4.278881433625505
+      },
+      {
+        "t": "0.25",
+        "before-source": 5.127396107907508,
+        "after-source": 3.965786245037443,
+        "before-target": 12.697318317557654,
+        "after-target": 3.942204239312531
+      },
+      {
+        "t": "0.5",
+        "before-source": 3.3140416564520057,
+        "after-source": 2.279027560285888,
+        "before-target": 12.015753084540178,
+        "after-target": 1.6899852528645463
+      },
+      {
+        "t": "0.75",
+        "before-source": 5.1273772308990635,
+        "after-source": 3.965772635881994,
+        "before-target": 12.697314031446592,
+        "after-target": 3.942205868866627
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogLeftR.FBX",
+    "bone": "foot_r",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 101.02958231465047,
+        "after-source": 15.046047435273326,
+        "before-target": 122.51825922542253,
+        "after-target": 15.0377212950287
+      },
+      {
+        "t": "0.25",
+        "before-source": 90.62094040319813,
+        "after-source": 5.794189718954674,
+        "before-target": 124.93349700877395,
+        "after-target": 6.505357677104815
+      },
+      {
+        "t": "0.5",
+        "before-source": 101.02198932148261,
+        "after-source": 15.15596967626888,
+        "before-target": 122.33850127745534,
+        "after-target": 15.153955005923464
+      },
+      {
+        "t": "0.75",
+        "before-source": 90.62118156885977,
+        "after-source": 5.794269794114707,
+        "before-target": 124.93348930013543,
+        "after-target": 6.505237813646713
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogLeftR.FBX",
+    "bone": "ball_l",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 0.000005915117333884393,
+        "after-source": 0.5692991408434128,
+        "before-target": 3.142144107569289,
+        "after-target": 0.24261872101673893
+      },
+      {
+        "t": "0.25",
+        "before-source": 0.6929859706991828,
+        "after-source": 0.46362208743945643,
+        "before-target": 3.547658029895264,
+        "after-target": 0.4635695581140226
+      },
+      {
+        "t": "0.5",
+        "before-source": 0.1811779462455206,
+        "after-source": 0.7555787662945191,
+        "before-target": 3.189042971368515,
+        "after-target": 0.2820333871079912
+      },
+      {
+        "t": "0.75",
+        "before-source": 0.6036005098729647,
+        "after-source": 0.000012547858734911242,
+        "before-target": 3.0851834288354003,
+        "after-target": 0.00005949522128665402
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogLeftR.FBX",
+    "bone": "ball_r",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 0,
+        "after-source": 0.000010663629423853013,
+        "before-target": 0.00039113643484665325,
+        "after-target": 0.0003911289802981083
+      },
+      {
+        "t": "0.25",
+        "before-source": 4.010714275666845,
+        "after-source": 2.896732896900836,
+        "before-target": 4.010673897454183,
+        "after-target": 1.3243449299227696
+      },
+      {
+        "t": "0.5",
+        "before-source": 0.11796855983687227,
+        "after-source": 0.11797249193619361,
+        "before-target": 0.11795056873076065,
+        "after-target": 0.11795056873076065
+      },
+      {
+        "t": "0.75",
+        "before-source": 3.9634306434903994,
+        "after-source": 2.8833780402926923,
+        "before-target": 3.9633871408834223,
+        "after-target": 1.2824994728755337
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogRightL.FBX",
+    "bone": "foot_l",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 41.74503921026081,
+        "after-source": 18.43008199198899,
+        "before-target": 18.172176005915173,
+        "after-target": 19.898478519520182
+      },
+      {
+        "t": "0.25",
+        "before-source": 44.003108214243916,
+        "after-source": 21.39496643035888,
+        "before-target": 20.305518913700073,
+        "after-target": 21.399437973669087
+      },
+      {
+        "t": "0.5",
+        "before-source": 35.82784767041795,
+        "after-source": 13.105272242476255,
+        "before-target": 21.042337404420202,
+        "after-target": 13.921076664815022
+      },
+      {
+        "t": "0.75",
+        "before-source": 44.00310223374958,
+        "after-source": 21.394985047887314,
+        "before-target": 20.30552335682652,
+        "after-target": 21.399454092242937
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogRightL.FBX",
+    "bone": "foot_r",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 71.11529887737564,
+        "after-source": 12.271275655708806,
+        "before-target": 99.17728316112041,
+        "after-target": 12.273228422851652
+      },
+      {
+        "t": "0.25",
+        "before-source": 69.90158499586457,
+        "after-source": 19.771967163308197,
+        "before-target": 101.7878133979085,
+        "after-target": 19.25432565945055
+      },
+      {
+        "t": "0.5",
+        "before-source": 71.14396625113436,
+        "after-source": 12.19866962919652,
+        "before-target": 99.14830193121348,
+        "after-target": 12.196824581757676
+      },
+      {
+        "t": "0.75",
+        "before-source": 69.90187698269146,
+        "after-source": 19.77189489385263,
+        "before-target": 101.78755266287827,
+        "after-target": 19.254372855982407
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogRightL.FBX",
+    "bone": "ball_l",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 0.000019618224787421937,
+        "after-source": 2.6835350448990463,
+        "before-target": 3.142127935420201,
+        "after-target": 1.521162537442376
+      },
+      {
+        "t": "0.25",
+        "before-source": 0.8896691865131562,
+        "after-source": 0.46361799571669193,
+        "before-target": 3.473519377999842,
+        "after-target": 0.4635695581140226
+      },
+      {
+        "t": "0.5",
+        "before-source": 0.25576216581748756,
+        "after-source": 3.3788201527088315,
+        "before-target": 3.220530987535612,
+        "after-target": 1.967084718527318
+      },
+      {
+        "t": "0.75",
+        "before-source": 0.9050740318067492,
+        "after-source": 0.000009956626120759427,
+        "before-target": 3.011039095626327,
+        "after-target": 0.00004339992707900799
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogRightL.FBX",
+    "bone": "ball_r",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 0,
+        "after-source": 0.000014080795695456205,
+        "before-target": 0.00039113643484665325,
+        "after-target": 0.00039253537489105245
+      },
+      {
+        "t": "0.25",
+        "before-source": 4.010714275666845,
+        "after-source": 0.9141238327000024,
+        "before-target": 4.010673897454183,
+        "after-target": 0.3252947358318974
+      },
+      {
+        "t": "0.5",
+        "before-source": 0.11796855983687227,
+        "after-source": 0.11795486911214066,
+        "before-target": 0.11795056873076065,
+        "after-target": 0.11792677370218196
+      },
+      {
+        "t": "0.75",
+        "before-source": 3.9634306434903994,
+        "after-source": 0.8682453265588121,
+        "before-target": 3.9633871408834223,
+        "after-target": 0.3327479372776505
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogRightR.FBX",
+    "bone": "foot_l",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 5.403259579279949,
+        "after-source": 5.140344047321576,
+        "before-target": 10.2343593268154,
+        "after-target": 5.673975045363354
+      },
+      {
+        "t": "0.25",
+        "before-source": 5.6470014434223925,
+        "after-source": 5.395277636319576,
+        "before-target": 10.478345572469543,
+        "after-target": 5.374029577940328
+      },
+      {
+        "t": "0.5",
+        "before-source": 4.903198954337974,
+        "after-source": 4.7494219287314605,
+        "before-target": 9.523215910317983,
+        "after-target": 4.094265669407625
+      },
+      {
+        "t": "0.75",
+        "before-source": 5.647016827016908,
+        "after-source": 5.395280818575595,
+        "before-target": 10.478351045520835,
+        "after-target": 5.374031881745573
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogRightR.FBX",
+    "bone": "foot_r",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 107.09535776042247,
+        "after-source": 15.998650048563977,
+        "before-target": 127.33163037217876,
+        "after-target": 15.991526219357995
+      },
+      {
+        "t": "0.25",
+        "before-source": 95.99414831826446,
+        "after-source": 7.04664957217653,
+        "before-target": 129.41695501155075,
+        "after-target": 7.735595444165523
+      },
+      {
+        "t": "0.5",
+        "before-source": 107.26814819976403,
+        "after-source": 16.1025396452551,
+        "before-target": 127.45664322128202,
+        "after-target": 16.1008569870854
+      },
+      {
+        "t": "0.75",
+        "before-source": 95.99458817742543,
+        "after-source": 7.046691071583724,
+        "before-target": 129.41700062921726,
+        "after-target": 7.735446014566482
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogRightR.FBX",
+    "bone": "ball_l",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 0.000013004292747236518,
+        "after-source": 0.6218336910248976,
+        "before-target": 3.142127935420201,
+        "after-target": 0.24466737964936786
+      },
+      {
+        "t": "0.25",
+        "before-source": 0.7088635352195339,
+        "after-source": 0.46360176779429757,
+        "before-target": 3.5409540255263328,
+        "after-target": 0.46355338566212656
+      },
+      {
+        "t": "0.5",
+        "before-source": 0.22489899744127068,
+        "after-source": 0.8382224958568021,
+        "before-target": 3.1906642523200763,
+        "after-target": 0.28626080482603117
+      },
+      {
+        "t": "0.75",
+        "before-source": 0.6350982058545901,
+        "after-source": 0.000018390847172211968,
+        "before-target": 3.0784872437492186,
+        "after-target": 0.00004339992707900799
+      }
+    ]
+  },
+  {
+    "clip": "AN_JogRightR.FBX",
+    "bone": "ball_r",
+    "values": [
+      {
+        "t": "0",
+        "before-source": 0,
+        "after-source": 0.000012547858734911242,
+        "before-target": 0.00039113643484665325,
+        "after-target": 0.0003911289802981083
+      },
+      {
+        "t": "0.25",
+        "before-source": 4.010714275666845,
+        "after-source": 2.968907387777131,
+        "before-target": 4.010673897454183,
+        "after-target": 1.4121009344770734
+      },
+      {
+        "t": "0.5",
+        "before-source": 0.11796855983687227,
+        "after-source": 0.11797605809348283,
+        "before-target": 0.11795056873076065,
+        "after-target": 0.11796044945184665
+      },
+      {
+        "t": "0.75",
+        "before-source": 3.9634306434903994,
+        "after-source": 2.9537363268030266,
+        "before-target": 3.9633871408834223,
+        "after-target": 1.3574073659262036
+      }
+    ]
+  }
+]
