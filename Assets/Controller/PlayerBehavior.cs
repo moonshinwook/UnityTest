@@ -1,7 +1,10 @@
 ﻿using NUnit.Framework.Internal.Commands;
+using UnityEditor.Build.Reporting;
+using UnityEditor.ShaderGraph.Drawing.Inspector.PropertyDrawers;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.Timeline;
 
 public class SimplePlayer : MonoBehaviour
 {
@@ -15,6 +18,10 @@ public class SimplePlayer : MonoBehaviour
     [SerializeField, Range(0f, 1f)]
     public float MatchEndTime = 0.1f;
     private Keyboard keyboard = Keyboard.current;
+
+    private float assassinationStartDistance = 1.4f;
+
+    private bool IsApproaching = false;
 
 
 
@@ -35,15 +42,27 @@ public class SimplePlayer : MonoBehaviour
 
     private void Update()
     {
-        if(!animator.GetBool("IsAssassinating") == true)
+        if (!IsApproaching && !animator.GetBool("IsAssassinating"))
         {
             Move();
         }
 
-        if(keyboard != null && keyboard.eKey.wasPressedThisFrame)
+        if (keyboard != null && keyboard.eKey.wasPressedThisFrame)
         {
             TryAssassination();
         }
+
+        if (keyboard != null && keyboard.rKey.wasPressedThisFrame)
+        {
+            IsApproaching = true;
+        }
+
+        if(IsApproaching == true)
+        {
+            ApproachToAssassination();
+            return;
+        }
+        
     }
 
     public void Move()
@@ -68,6 +87,11 @@ public class SimplePlayer : MonoBehaviour
 
     public void TryAssassination()
     {
+
+        Vector3 offset = targetEnemy.transform.position - transform.position;
+        offset.y = 0f;
+        float currentdistance = offset.magnitude;
+
         if (targetEnemy == null)
         {
             Debug.LogError("Target Enemy가 설정되지 않았습니다.");
@@ -80,10 +104,14 @@ public class SimplePlayer : MonoBehaviour
             return;
         }
 
+        if(currentdistance > AssassinationRange)
+        {
+            return;
+        }
+
         animator.SetBool("IsAssassinating", true);
         animator.applyRootMotion = true;
         animator.Play("Base Layer.Assassination");
-        animator.Update(0f); 
 
         MotionWarping();
         targetEnemy.Die();
@@ -97,6 +125,8 @@ public class SimplePlayer : MonoBehaviour
 
     public void MotionWarping()
     {
+        animator.Update(0f);
+
         animator.MatchTarget(
             AssassinationPoint.position,
             AssassinationPoint.rotation,
@@ -107,8 +137,60 @@ public class SimplePlayer : MonoBehaviour
         );
     }    
 
-    
+    public void ApproachToAssassination()
+    {
+        if (targetEnemy == null || moveSpeed <= 0f)
+        {
+            return;
+        }
 
+        Vector3 offset = targetEnemy.transform.position - transform.position;
+        offset.y = 0f;
+
+
+        float currentdistance = offset.magnitude;
+        float stopDistance = assassinationStartDistance;
+
+        if (currentdistance <= stopDistance)
+        {
+            animator.SetFloat("MoveX", 0f);
+            animator.SetFloat("MoveY", 0f);
+            return;
+        }
+
+        if (currentdistance > stopDistance)
+        {
+            float step = Mathf.Min(
+                moveSpeed * Time.deltaTime,
+                currentdistance - stopDistance
+            );
+
+            transform.rotation = Quaternion.LookRotation(offset.normalized);
+
+            animator.SetFloat("MoveX", 0f, 0.1f, Time.deltaTime);
+            animator.SetFloat("MoveY", 1f, 0.1f, Time.deltaTime);
+
+            transform.Translate(Vector3.forward * step, Space.Self);
+
+            offset = targetEnemy.transform.position - transform.position;
+            offset.y = 0f;
+            currentdistance = offset.magnitude;
+        }
+
+        if (currentdistance <= stopDistance + 0.001f)
+        {
+            IsApproaching = false; 
+
+            animator.SetFloat("MoveX", 0f);
+            animator.SetFloat("MoveY", 0f);
+
+            TryAssassination();
+            return;
+        }
+
+
+
+    }
 }
 
     
