@@ -1,10 +1,5 @@
-﻿using NUnit.Framework.Internal.Commands;
-using UnityEditor.Build.Reporting;
-using UnityEditor.ShaderGraph.Drawing.Inspector.PropertyDrawers;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
-using UnityEngine.Timeline;
 
 public class SimplePlayer : MonoBehaviour
 {
@@ -15,8 +10,8 @@ public class SimplePlayer : MonoBehaviour
     [SerializeField] private SimpleEnemy targetEnemy;
     [SerializeField] private Transform AssassinationPoint;
 
-    [SerializeField, Range(0f, 1f)]
-    public float MatchEndTime = 0.1f;
+    [SerializeField, Range(0f, 1f)] public float MatchEndTime = 0.1f;
+    [SerializeField]private float rotationSpeed = 540f;
     private Keyboard keyboard = Keyboard.current;
 
     private float assassinationStartDistance = 1.4f;
@@ -42,6 +37,7 @@ public class SimplePlayer : MonoBehaviour
 
     private void Update()
     {
+        keyboard = Keyboard.current;
         if (!IsApproaching && !animator.GetBool("IsAssassinating"))
         {
             Move();
@@ -52,7 +48,8 @@ public class SimplePlayer : MonoBehaviour
             TryAssassination();
         }
 
-        if (keyboard != null && keyboard.rKey.wasPressedThisFrame)
+        if (keyboard != null && keyboard.rKey.wasPressedThisFrame &&
+            !animator.GetBool("IsAssassinating"))
         {
             IsApproaching = true;
         }
@@ -67,6 +64,13 @@ public class SimplePlayer : MonoBehaviour
 
     public void Move()
     {
+        if (cameraTransform == null)
+        {
+            Debug.LogError("Camera Transform에 Main Camera를 연결해 주세요.", this);
+            enabled = false;
+            return;
+        }
+
         if (keyboard == null)
         {
             Debug.LogError("Keyboard를 찾을 수 없습니다.");
@@ -76,11 +80,25 @@ public class SimplePlayer : MonoBehaviour
         float x = keyboard.aKey.isPressed ? -1f : keyboard.dKey.isPressed ? 1f : 0f;
         float z = keyboard.wKey.isPressed ? 1f : keyboard.sKey.isPressed ? -1f : 0f;
 
-        Vector3 moveDirection = new Vector3(x, 0f, z).normalized;
-        transform.position += moveDirection * moveSpeed * Time.deltaTime;
+        Quaternion cameraYaw = Quaternion.Euler(0f, cameraTransform.eulerAngles.y, 0f);
+        Vector2 input = Vector2.ClampMagnitude(new Vector2(x, z), 1f);
+        Vector3 moveDirection = cameraYaw * new Vector3(input.x, 0f, input.y);
 
-        animator.SetFloat("MoveX", x, 0.1f, Time.deltaTime);
-        animator.SetFloat("MoveY", z, 0.1f, Time.deltaTime);
+        if (input.sqrMagnitude > 0.001f)
+        {
+            transform.rotation = Quaternion.RotateTowards(
+                transform.rotation,
+                cameraYaw,
+                rotationSpeed * Time.deltaTime);
+
+            transform.position += moveDirection * moveSpeed * Time.deltaTime;
+        }
+
+
+        Vector3 localMove = transform.InverseTransformDirection(moveDirection);
+
+        animator.SetFloat("MoveX", localMove.x, 0.1f, Time.deltaTime);
+        animator.SetFloat("MoveY", localMove.z, 0.1f, Time.deltaTime);
 
 
     }
@@ -88,15 +106,15 @@ public class SimplePlayer : MonoBehaviour
     public void TryAssassination()
     {
 
+        if (targetEnemy == null || AssassinationPoint == null)
+        {
+            Debug.LogError("Target Enemy와 Assassination Point를 연결해 주세요.", this);
+            return;
+        }
+
         Vector3 offset = targetEnemy.transform.position - transform.position;
         offset.y = 0f;
         float currentdistance = offset.magnitude;
-
-        if (targetEnemy == null)
-        {
-            Debug.LogError("Target Enemy가 설정되지 않았습니다.");
-            return;
-        }
 
         if(animator.GetBool("IsAssassinating") == true)
         {
@@ -109,6 +127,7 @@ public class SimplePlayer : MonoBehaviour
             return;
         }
 
+        IsApproaching = false;
         animator.SetBool("IsAssassinating", true);
         animator.applyRootMotion = true;
         animator.Play("Base Layer.Assassination");
@@ -141,6 +160,9 @@ public class SimplePlayer : MonoBehaviour
     {
         if (targetEnemy == null || moveSpeed <= 0f)
         {
+            IsApproaching = false;
+            animator.SetFloat("MoveX", 0f);
+            animator.SetFloat("MoveY", 0f);
             return;
         }
 
@@ -153,8 +175,10 @@ public class SimplePlayer : MonoBehaviour
 
         if (currentdistance <= stopDistance)
         {
+            IsApproaching = false;
             animator.SetFloat("MoveX", 0f);
             animator.SetFloat("MoveY", 0f);
+            TryAssassination();
             return;
         }
 
@@ -192,5 +216,3 @@ public class SimplePlayer : MonoBehaviour
 
     }
 }
-
-    

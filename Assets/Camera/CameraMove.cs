@@ -1,41 +1,54 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class SimpleCameraLook : MonoBehaviour
+public class CameraMove : MonoBehaviour
 {
+    [SerializeField] private Transform MainCamera;
+    [SerializeField] private Transform target;
+    [SerializeField] private Vector3 offset = new Vector3(0.5f, 0f, -3f);
     [SerializeField] private float sensitivity = 0.15f;
     [SerializeField] private float minPitch = -30f;
     [SerializeField] private float maxPitch = 70f;
 
+
     private float yaw;
-    private float pitch = 10f;
+    private float pitch;
 
     private void Start()
     {
-        yaw = transform.eulerAngles.y;
-        transform.rotation = Quaternion.Euler(pitch, yaw, 0f);
-    }
-
-    private void LateUpdate()
-    {
-        HandleLookInput();
-        // 플레이어가 회전해도 카메라의 월드 방향은 유지합니다.
-        transform.rotation = Quaternion.Euler(pitch, yaw, 0f);
-    }
-
-    private void HandleLookInput()
-    {
-        Mouse mouse = Mouse.current;
-        Keyboard keyboard = Keyboard.current;
-
-        if (mouse == null)
+        if (MainCamera == null)
+        {
+            Debug.LogError("MainCamera를 연결해 주세요.", this);
+            enabled = false;
             return;
+        }
+        if (target == null)
+        {
+            Debug.LogError("target을 연결해 주세요.", this);
+            enabled = false;
+            return;
+        }
+        yaw = target.eulerAngles.y;
+        pitch = Mathf.Clamp(
+            Mathf.DeltaAngle(0f, target.eulerAngles.x),
+            minPitch,
+            maxPitch);
+        ApplyCameraPose();
+    }
+
+    private void Update()
+    {
+        Keyboard keyboard = Keyboard.current;
+        Mouse mouse = Mouse.current;
 
         if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
         {
             UnlockCursor();
             return;
         }
+
+        if (mouse == null)
+            return;
 
         if (Cursor.lockState != CursorLockMode.Locked)
         {
@@ -48,13 +61,32 @@ public class SimpleCameraLook : MonoBehaviour
             return;
         }
 
-        Vector2 mouseDelta = mouse.delta.ReadValue();
+        Vector2 delta = mouse.delta.ReadValue();
 
-        yaw += mouseDelta.x * sensitivity;
-        pitch -= mouseDelta.y * sensitivity;
+        yaw += delta.x * sensitivity;
+        pitch = Mathf.Clamp(
+            pitch - delta.y * sensitivity,
+            minPitch,
+            maxPitch
+        );
+    }
 
-        pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
+    private void LateUpdate()
+    {
+        if (MainCamera == null || target == null)
+            return;
 
+        ApplyCameraPose();
+    }
+
+    private void ApplyCameraPose()
+    {
+        Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
+
+        MainCamera.SetPositionAndRotation(
+            target.position + rotation * offset,
+            rotation
+        );
     }
 
     private void OnDisable()
