@@ -1,0 +1,4 @@
+Assets/Models\LoopRun.FBX raw foot_r=0.0417849645,-0.04550505,-0.03428241,0.9975009
+before foot_r=0.593592,-0.8017729,0.05975792,-0.0351820849
+after reimport foot_r=0.0417849645,-0.04550505,-0.03428241,0.9975009 toes=ball_r
+avatar valid=True human=True

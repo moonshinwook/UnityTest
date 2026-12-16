@@ -1,0 +1,26 @@
+﻿LoopRun 휴머노이드 오른발 수정 보고서
+작성일: 2026-12-16
+
+원인 및 근거
+LoopRun.FBX.meta는 human/skeleton이 비어 있어 Unity의 자동 Avatar 생성에 의존했다.
+격리된 Unity 6000.1.10f1 프로젝트에서 생성된 foot_r 기준 회전은
+(0.593592, -0.8017729, 0.05975792, -0.0351820849)였다.
+동일 FBX를 Generic, 애니메이션 미임포트로 읽은 원본 기준 회전은
+(0.0417849645, -0.04550505, -0.03428241, 0.9975009)로 크게 달랐다.
+이는 자동 생성된 오른발 기준 자세의 불일치를 보여준다.
+
+수정
+Assets/LoopRun.FBX.meta에 Unity가 생성한 명시적 Humanoid 매핑/골격을 저장하고,
+foot_r 기준 회전을 위 원본 값으로 복원했다. 누락된 RightToes에는 ball_r을 연결했다.
+FBX 원본과 게임플레이 코드는 수정하지 않았다.
+
+검증
+격리된 프로젝트에서 재임포트 후 foot_r 회전 및 RightToes=ball_r 유지 확인.
+Avatar.isValid=True, Avatar.isHuman=True 확인.
+Generic 및 수정 전후 Humanoid를 0/25/50/75% 시점에서 샘플링했다(samples.tsv).
+Unity 배치 실행은 종료 코드 0으로 완료됐다(unity-approved.log).
+한계: 현재 작업 씬의 실시간 재생 및 화면상 발 모양은 아직 검증하지 않았다.
+따라서 설정 수정 완료와 실제 플레이에서의 최종 시각 검증은 구분해야 한다.
+
+복원
+Diagnostics/LoopRun/LoopRun.FBX.meta.before를 Assets/LoopRun.FBX.meta로 복사 후 재임포트.

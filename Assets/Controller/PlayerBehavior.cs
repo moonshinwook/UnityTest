@@ -1,5 +1,7 @@
-﻿using UnityEngine;
+﻿using JetBrains.Annotations;
+using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class SimplePlayer : MonoBehaviour
 {
@@ -10,6 +12,11 @@ public class SimplePlayer : MonoBehaviour
     [SerializeField] private SimpleEnemy targetEnemy;
     [SerializeField] private Transform AssassinationPoint;
 
+    [SerializeField] private GameObject crosshairUI;
+    [SerializeField] private Camera aimCamera;
+    [SerializeField] private float detectionDistance = 20f;
+    [SerializeField] private LayerMask detectionMask = ~0;
+
     [SerializeField, Range(0f, 1f)] public float MatchEndTime = 0.1f;
     [SerializeField]private float rotationSpeed = 540f;
     private Keyboard keyboard = Keyboard.current;
@@ -17,12 +24,19 @@ public class SimplePlayer : MonoBehaviour
     private float assassinationStartDistance = 1.4f;
 
     private bool IsApproaching = false;
-
+    private Image crosshairImage;
+    private Color defaultCrosshairColor;
 
 
     private void Start()
     {
-        
+        if (crosshairUI != null)
+        {
+            crosshairImage = crosshairUI.GetComponent<Image>();
+
+            if (crosshairImage != null)
+                defaultCrosshairColor = crosshairImage.color;
+        }
 
         if (animator == null)
         {
@@ -37,16 +51,26 @@ public class SimplePlayer : MonoBehaviour
 
     private void Update()
     {
+        bool isEnemyDetected = Crosshair();
+
+        if (crosshairImage != null)
+        {
+            crosshairImage.color = isEnemyDetected
+                ? new Color(0f, 1f, 0f, defaultCrosshairColor.a)
+                : defaultCrosshairColor;
+        }
+
         keyboard = Keyboard.current;
+        if (keyboard != null && keyboard.eKey.wasPressedThisFrame)
+        {
+            TryAssassination();
+        }
+
         if (!IsApproaching && !animator.GetBool("IsAssassinating"))
         {
             Move();
         }
 
-        if (keyboard != null && keyboard.eKey.wasPressedThisFrame)
-        {
-            TryAssassination();
-        }
 
         if (keyboard != null && keyboard.rKey.wasPressedThisFrame &&
             !animator.GetBool("IsAssassinating"))
@@ -59,7 +83,8 @@ public class SimplePlayer : MonoBehaviour
             ApproachToAssassination();
             return;
         }
-        
+
+
     }
 
     public void Move()
@@ -100,6 +125,14 @@ public class SimplePlayer : MonoBehaviour
         animator.SetFloat("MoveX", localMove.x, 0.1f, Time.deltaTime);
         animator.SetFloat("MoveY", localMove.z, 0.1f, Time.deltaTime);
 
+        Vector3 offset = targetEnemy.transform.position - transform.position;
+        offset.y = 0f;
+        float currentdistance = offset.magnitude;
+
+        if (currentdistance <= assassinationStartDistance)
+        {
+            Debug.Log("암살 가능 거리 내에 있습니다.");
+        }
 
     }
 
@@ -122,7 +155,7 @@ public class SimplePlayer : MonoBehaviour
             return;
         }
 
-        if(currentdistance > AssassinationRange)
+        if(currentdistance > AssassinationRange || !Crosshair())
         {
             return;
         }
@@ -212,7 +245,27 @@ public class SimplePlayer : MonoBehaviour
             return;
         }
 
+        
 
+    }
 
+    public bool Crosshair()
+    {
+        if (aimCamera == null)
+        {
+            return false;
+        }
+
+        Ray ray = aimCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+
+        if (Physics.Raycast(ray, out RaycastHit hit,
+        detectionDistance, detectionMask,
+        QueryTriggerInteraction.Ignore))
+        {
+            
+            return hit.collider.GetComponentInParent<SimpleEnemy>() != null;
+        }
+
+        return false;
     }
 }

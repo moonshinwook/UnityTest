@@ -1,24 +1,4 @@
-Assets/Models\AN_JogBwd.FBX raw foot_r=-0.005885751,-0.0319912881,-0.07035477,0.9969916
-before foot_r=-0.50369966,0.8241995,-0.07114045,0.248839244
-after reimport foot_r=-0.005885751,-0.0319912881,-0.07035477,0.9969916 toes=ball_r
-avatar valid=True human=True
-Assets/Models\AN_JogFwd.FBX raw foot_r=-0.005885751,-0.0319912881,-0.07035477,0.9969916
-before foot_r=-0.50369966,0.8241995,-0.07114045,0.248839244
-after reimport foot_r=-0.005885751,-0.0319912881,-0.07035477,0.9969916 toes=ball_r
-avatar valid=True human=True
-Assets/Models\AN_JogLeftL.FBX raw foot_r=-0.005885751,-0.0319912881,-0.07035477,0.9969916
-before foot_r=-0.436281174,0.7955102,0.11513792,0.404432476
-after reimport foot_r=-0.005885751,-0.0319912881,-0.07035477,0.9969916 toes=ball_r
-avatar valid=True human=True
-Assets/Models\AN_JogLeftR.FBX raw foot_r=-0.005885751,-0.0319912881,-0.07035477,0.9969916
-before foot_r=0.571959436,-0.744812846,0.342987925,-0.0218104552
-after reimport foot_r=-0.005885751,-0.0319912881,-0.07035477,0.9969916 toes=ball_r
-avatar valid=True human=True
-Assets/Models\AN_JogRightL.FBX raw foot_r=-0.005885751,-0.0319912881,-0.07035477,0.9969916
-before foot_r=-0.436281174,0.7955102,0.11513792,0.404432476
-after reimport foot_r=-0.005885751,-0.0319912881,-0.07035477,0.9969916 toes=ball_r
-avatar valid=True human=True
-Assets/Models\AN_JogRightR.FBX raw foot_r=-0.005885751,-0.0319912881,-0.07035477,0.9969916
-before foot_r=0.54369235,-0.754147649,0.3679912,0.0155683346
-after reimport foot_r=-0.005885751,-0.0319912881,-0.07035477,0.9969916 toes=ball_r
+Assets/Models\LoopRun.FBX raw foot_r=0.0417849645,-0.04550505,-0.03428241,0.9975009
+before foot_r=0.593592,-0.8017729,0.05975792,-0.0351820849
+after reimport foot_r=0.0417849645,-0.04550505,-0.03428241,0.9975009 toes=ball_r
 avatar valid=True human=True
