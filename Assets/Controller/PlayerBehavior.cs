@@ -26,11 +26,13 @@ public class SimplePlayer : MonoBehaviour
     private Image crosshairImage;
     private Color defaultCrosshairColor;
     private float currentSpeed;
-
+    private bool bisSpeedDown = false;
+    [SerializeField] private float deceleration = 20f;
+    private Vector3 lastMoveDirection;
 
     private void Start()
     {
-        currentSpeed = moveSpeed;
+        currentSpeed = 0f;
 
         if (crosshairUI != null)
         {
@@ -91,6 +93,61 @@ public class SimplePlayer : MonoBehaviour
 
     public void Move()
     {
+        if (bisSpeedDown)
+        {
+            if (targetEnemy == null || AssassinationPoint == null)
+            {
+                bisSpeedDown = false;
+                currentSpeed = 0f;
+                animator.SetFloat("MoveX", 0f);
+                animator.SetFloat("MoveY", 0f);
+                return;
+            }
+
+            currentSpeed = Mathf.MoveTowards(
+                currentSpeed,
+                0f,
+                deceleration * Time.deltaTime);
+
+            Vector3 assassinationOffset =  AssassinationPoint.position - transform.position;
+            assassinationOffset.y = 0f;
+
+            Vector3 brakingDirection = lastMoveDirection.normalized;
+
+            float remainingDistance = Mathf.Max(
+                0f,
+                Vector3.Dot(assassinationOffset, brakingDirection));
+
+            float step = Mathf.Min(
+                currentSpeed * Time.deltaTime,
+                remainingDistance);
+
+            transform.position += brakingDirection * step;
+
+            if (step >= remainingDistance)
+            {
+                currentSpeed = 0f;
+            }
+
+            Vector3 slowingDirection =
+                transform.InverseTransformDirection(lastMoveDirection);
+
+            float speedRatio = moveSpeed > 0f ? currentSpeed / moveSpeed : 0f;
+
+            animator.SetFloat("MoveX", slowingDirection.x * speedRatio,
+                0.1f, Time.deltaTime);
+
+            animator.SetFloat("MoveY", slowingDirection.z * speedRatio,
+                0.1f, Time.deltaTime);
+
+            if (currentSpeed <= 1.2f)
+            {
+                StartAssassination();
+            }
+
+            return;
+        }
+
         if (cameraTransform == null)
         {
             Debug.LogError("Camera Transform에 Main Camera를 연결해 주세요.", this);
@@ -114,16 +171,21 @@ public class SimplePlayer : MonoBehaviour
         bool running = z > 0f && x == 0f &&
             (keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed);
 
-        currentSpeed = running ? moveSpeed * 2f : moveSpeed;
-
         if (input.sqrMagnitude > 0.001f)
         {
+            currentSpeed = running ? moveSpeed * 2f : moveSpeed;
+            lastMoveDirection = moveDirection;
+
             transform.rotation = Quaternion.RotateTowards(
                 transform.rotation,
                 cameraYaw,
                 rotationSpeed * Time.deltaTime);
 
             transform.position += moveDirection * currentSpeed * Time.deltaTime;
+        }
+        else
+        {
+            currentSpeed = 0f;
         }
 
         Vector3 localMove = transform.InverseTransformDirection(moveDirection);
@@ -147,7 +209,6 @@ public class SimplePlayer : MonoBehaviour
         {
             Debug.Log("암살 가능 거리 밖에 있습니다.");
         }
-
     }
 
     public void TryAssassination()
@@ -163,7 +224,7 @@ public class SimplePlayer : MonoBehaviour
         offset.y = 0f;
         float currentdistance = offset.magnitude;
 
-        if(animator.GetBool("IsAssassinating") == true)
+        if(bisSpeedDown || animator.GetBool("IsAssassinating") == true)
         {
             Debug.Log("이미 암살 중입니다.");
             return;
@@ -175,8 +236,26 @@ public class SimplePlayer : MonoBehaviour
         }
 
         bIsApproaching = false;
-        animator.SetBool("IsAssassinating", true);
+        if (currentSpeed > 0f)
+        {
+            bisSpeedDown = true;
+            return;
+        }
 
+        StartAssassination();
+    }
+
+    private void StartAssassination()
+    {
+        bisSpeedDown = false;
+        currentSpeed = 0f;
+
+        if (targetEnemy == null || AssassinationPoint == null)
+        {
+            return;
+        }
+
+        animator.SetBool("IsAssassinating", true);
         animator.applyRootMotion = true;
         animator.Play("Base Layer.Assassination");
 
