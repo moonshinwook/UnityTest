@@ -29,6 +29,7 @@ public class SimplePlayer : MonoBehaviour
     private bool bisSpeedDown = false;
     [SerializeField] private float deceleration = 20f;
     private Vector3 lastMoveDirection;
+    private bool motionWarpingPending = false;
 
     private void Start()
     {
@@ -55,6 +56,11 @@ public class SimplePlayer : MonoBehaviour
 
     private void Update()
     {
+        if (motionWarpingPending)
+        {
+            MotionWarping();
+        }
+
         bool isEnemyDetected = Crosshair();
 
         if (crosshairImage != null)
@@ -255,30 +261,53 @@ public class SimplePlayer : MonoBehaviour
             return;
         }
 
-        animator.SetBool("IsAssassinating", true);
         animator.applyRootMotion = true;
-        animator.Play("Base Layer.Assassination");
+        animator.SetBool("IsAssassinating", true);
 
-        MotionWarping();
+        motionWarpingPending = true;
+
         targetEnemy.Die();
     }
 
     public void EndAssassination()
     {
+        motionWarpingPending = false;
+
         animator.applyRootMotion = false;
         animator.SetBool("IsAssassinating", false);
     }
 
     public void MotionWarping()
     {
-        animator.Update(0f);
+        if (!motionWarpingPending)
+            return;
+
+        if (animator.IsInTransition(0))
+            return;
+
+        AnimatorStateInfo state =
+            animator.GetCurrentAnimatorStateInfo(0);
+
+        if (!state.IsName("Base Layer.Assassination"))
+            return;
+
+        if (animator.isMatchingTarget)
+            return;
+
+        float startTime = state.normalizedTime;
+
+        motionWarpingPending = false;
+
+        if (startTime >= MatchEndTime || AssassinationPoint == null)
+            return;
 
         animator.MatchTarget(
             AssassinationPoint.position,
             AssassinationPoint.rotation,
             AvatarTarget.Root,
-            new MatchTargetWeightMask(new Vector3(1f, 0f, 1f), 1f),
-            0f,
+            new MatchTargetWeightMask(
+                new Vector3(1f, 0f, 1f), 1f),
+            startTime,
             MatchEndTime
         );
     }    
