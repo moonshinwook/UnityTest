@@ -11,7 +11,6 @@ public class SimplePlayer : MonoBehaviour
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private SimpleEnemy targetEnemy;
     [SerializeField] private Transform AssassinationPoint;
-
     [SerializeField] private GameObject crosshairUI;
     [SerializeField] private Camera aimCamera;
     [SerializeField] private float detectionDistance = 20f;
@@ -23,13 +22,16 @@ public class SimplePlayer : MonoBehaviour
 
     private float assassinationStartDistance = 1.4f;
 
-    private bool IsApproaching = false;
+    private bool bIsApproaching = false;
     private Image crosshairImage;
     private Color defaultCrosshairColor;
+    private float currentSpeed;
 
 
     private void Start()
     {
+        currentSpeed = moveSpeed;
+
         if (crosshairUI != null)
         {
             crosshairImage = crosshairUI.GetComponent<Image>();
@@ -66,7 +68,7 @@ public class SimplePlayer : MonoBehaviour
             TryAssassination();
         }
 
-        if (!IsApproaching && !animator.GetBool("IsAssassinating"))
+        if (!bIsApproaching && !animator.GetBool("IsAssassinating"))
         {
             Move();
         }
@@ -75,10 +77,10 @@ public class SimplePlayer : MonoBehaviour
         if (keyboard != null && keyboard.rKey.wasPressedThisFrame &&
             !animator.GetBool("IsAssassinating"))
         {
-            IsApproaching = true;
+            bIsApproaching = true;
         }
 
-        if(IsApproaching == true)
+        if(bIsApproaching == true)
         {
             ApproachToAssassination();
             return;
@@ -109,6 +111,11 @@ public class SimplePlayer : MonoBehaviour
         Vector2 input = Vector2.ClampMagnitude(new Vector2(x, z), 1f);
         Vector3 moveDirection = cameraYaw * new Vector3(input.x, 0f, input.y);
 
+        bool running = z > 0f && x == 0f &&
+            (keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed);
+
+        currentSpeed = running ? moveSpeed * 2f : moveSpeed;
+
         if (input.sqrMagnitude > 0.001f)
         {
             transform.rotation = Quaternion.RotateTowards(
@@ -116,14 +123,17 @@ public class SimplePlayer : MonoBehaviour
                 cameraYaw,
                 rotationSpeed * Time.deltaTime);
 
-            transform.position += moveDirection * moveSpeed * Time.deltaTime;
+            transform.position += moveDirection * currentSpeed * Time.deltaTime;
         }
-
 
         Vector3 localMove = transform.InverseTransformDirection(moveDirection);
 
-        animator.SetFloat("MoveX", localMove.x, 0.1f, Time.deltaTime);
-        animator.SetFloat("MoveY", localMove.z, 0.1f, Time.deltaTime);
+
+        animator.SetFloat("MoveX", running ? 0f : localMove.x,
+            0.1f, Time.deltaTime);
+
+        animator.SetFloat("MoveY", running ? 2f : localMove.z,
+            0.1f, Time.deltaTime);
 
         Vector3 offset = targetEnemy.transform.position - transform.position;
         offset.y = 0f;
@@ -132,6 +142,10 @@ public class SimplePlayer : MonoBehaviour
         if (currentdistance <= assassinationStartDistance)
         {
             Debug.Log("암살 가능 거리 내에 있습니다.");
+        }
+        else
+        {
+            Debug.Log("암살 가능 거리 밖에 있습니다.");
         }
 
     }
@@ -160,8 +174,9 @@ public class SimplePlayer : MonoBehaviour
             return;
         }
 
-        IsApproaching = false;
+        bIsApproaching = false;
         animator.SetBool("IsAssassinating", true);
+
         animator.applyRootMotion = true;
         animator.Play("Base Layer.Assassination");
 
@@ -193,7 +208,7 @@ public class SimplePlayer : MonoBehaviour
     {
         if (targetEnemy == null || moveSpeed <= 0f)
         {
-            IsApproaching = false;
+            bIsApproaching = false;
             animator.SetFloat("MoveX", 0f);
             animator.SetFloat("MoveY", 0f);
             return;
@@ -208,7 +223,7 @@ public class SimplePlayer : MonoBehaviour
 
         if (currentdistance <= stopDistance)
         {
-            IsApproaching = false;
+            bIsApproaching = false;
             animator.SetFloat("MoveX", 0f);
             animator.SetFloat("MoveY", 0f);
             TryAssassination();
@@ -236,7 +251,7 @@ public class SimplePlayer : MonoBehaviour
 
         if (currentdistance <= stopDistance + 0.001f)
         {
-            IsApproaching = false; 
+            bIsApproaching = false; 
 
             animator.SetFloat("MoveX", 0f);
             animator.SetFloat("MoveY", 0f);
