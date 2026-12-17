@@ -1,6 +1,7 @@
 ﻿using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class SimplePlayer : MonoBehaviour
@@ -31,6 +32,7 @@ public class SimplePlayer : MonoBehaviour
     private Color defaultCrosshairColor;
     private float currentSpeed;
     private bool bisSpeedDown = false;
+    private bool runningApproach;
     [SerializeField] private float deceleration = 20f;
     private Vector3 lastMoveDirection;
     private bool motionWarpingPending = false;
@@ -60,6 +62,13 @@ public class SimplePlayer : MonoBehaviour
 
     private void Update()
     {
+        keyboard = Keyboard.current;
+        if (keyboard != null && keyboard.f5Key.wasPressedThisFrame)
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().path);
+            return;
+        }
+
         if (motionWarpingPending)
         {
             MotionWarping();
@@ -74,7 +83,6 @@ public class SimplePlayer : MonoBehaviour
                 : defaultCrosshairColor;
         }
 
-        keyboard = Keyboard.current;
         if (keyboard != null && keyboard.eKey.wasPressedThisFrame)
         {
             TryAssassination();
@@ -86,6 +94,9 @@ public class SimplePlayer : MonoBehaviour
         if (!bisSpeedDown && keyboard != null &&
             keyboard.rKey.wasPressedThisFrame)
         {
+            runningApproach = currentSpeed > moveSpeed || keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
+            if (runningApproach)
+                currentSpeed = moveSpeed * 2f;
             bIsApproaching = true;
         }
 
@@ -180,6 +191,7 @@ public class SimplePlayer : MonoBehaviour
         }
 
         bIsApproaching = false;
+        runningApproach = currentSpeed > moveSpeed;
         bisSpeedDown = true;
     }
 
@@ -344,7 +356,7 @@ public class SimplePlayer : MonoBehaviour
         );
 
         float speed = Mathf.Min(
-            moveSpeed * 1.3f,
+            moveSpeed * (runningApproach ? 2f : 1.3f),
             Mathf.Sqrt(2f * brake * remaining.magnitude)
         );
 
@@ -359,10 +371,11 @@ public class SimplePlayer : MonoBehaviour
             currentSpeed * dt
         );
 
+        float maxTurn = (runningApproach ? 360f : 180f) * dt;
         float turn = Mathf.Clamp(
             step.y / Mathf.Max(radius, 0.1f) * Mathf.Rad2Deg,
-            -180f * dt,
-            180f * dt
+            -maxTurn,
+            maxTurn
         );
 
         Vector3 next =
@@ -386,9 +399,11 @@ public class SimplePlayer : MonoBehaviour
             -goal
         );
 
-        if (Vector3.Distance(next, entry) <= 0.04f &&
+        // Let the existing root match finish the last step while still running.
+        float entryTolerance = runningApproach ? 0.12f : 0.04f;
+        if (Vector3.Distance(next, entry) <= entryTolerance &&
             facingError <= assassinationAngleTolerance &&
-            currentSpeed <= 1.2f)
+            (runningApproach || currentSpeed <= 1.2f))
         {
             StartAssassination();
         }
@@ -421,26 +436,17 @@ public class SimplePlayer : MonoBehaviour
         float currentdistance = offset.magnitude;
         float stopDistance = assassinationStartDistance;
 
-        if (currentdistance <= stopDistance)
-        {
-            bIsApproaching = false;
-            animator.SetFloat("MoveX", 0f);
-            animator.SetFloat("MoveY", 0f);
-            TryAssassination();
-            return;
-        }
-
         if (currentdistance > stopDistance)
         {
             float step = Mathf.Min(
-                moveSpeed * Time.deltaTime,
+                (runningApproach ? 2f : 1f) * moveSpeed * Time.deltaTime,
                 currentdistance - stopDistance
             );
 
             transform.rotation = Quaternion.LookRotation(offset.normalized);
 
             animator.SetFloat("MoveX", 0f, 0.1f, Time.deltaTime);
-            animator.SetFloat("MoveY", 1f, 0.1f, Time.deltaTime);
+            animator.SetFloat("MoveY", runningApproach ? 2f : 1f, 0.1f, Time.deltaTime);
 
             transform.Translate(Vector3.forward * step, Space.Self);
 
@@ -451,17 +457,11 @@ public class SimplePlayer : MonoBehaviour
 
         if (currentdistance <= stopDistance + 0.001f)
         {
-            bIsApproaching = false; 
-
-            animator.SetFloat("MoveX", 0f);
-            animator.SetFloat("MoveY", 0f);
-
+            bIsApproaching = false;
             TryAssassination();
-            return;
+            if (!bisSpeedDown)
+                StopApproach();
         }
-
-        
-
     }
 
     public bool Crosshair()
