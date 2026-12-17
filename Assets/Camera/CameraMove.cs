@@ -10,6 +10,10 @@ public class CameraMove : MonoBehaviour
     [SerializeField] private float minPitch = -30f;
     [SerializeField] private float maxPitch = 70f;
 
+    [SerializeField, Min(0f)] private float verticalFollowTime = 0.09f;
+    private float followHeight;
+    private float heightVelocity;
+    private bool followReady;
 
     private float yaw;
     private float pitch;
@@ -33,7 +37,7 @@ public class CameraMove : MonoBehaviour
             Mathf.DeltaAngle(0f, target.eulerAngles.x),
             minPitch,
             maxPitch);
-        ApplyCameraPose();
+        ApplyCameraPose(Time.deltaTime);
     }
 
     private void Update()
@@ -76,21 +80,37 @@ public class CameraMove : MonoBehaviour
         if (MainCamera == null || target == null)
             return;
 
-        ApplyCameraPose();
+        ApplyCameraPose(Time.deltaTime);
     }
 
-    private void ApplyCameraPose()
+    private void ApplyCameraPose(float dt)
     {
+        // Track horizontal motion and mouse aim immediately. Filter only small height changes.
+        Vector3 pivot = target.position;
+        if (!followReady || verticalFollowTime <= 0f || Mathf.Abs(pivot.y - followHeight) > 1f)
+        {
+            followHeight = pivot.y;
+            heightVelocity = 0f;
+            followReady = true;
+        }
+        else if (dt > 0f)
+        {
+            followHeight = Mathf.SmoothDamp(followHeight, pivot.y, ref heightVelocity,
+                verticalFollowTime, Mathf.Infinity, dt);
+        }
+        pivot.y = followHeight;
+
         Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
 
         MainCamera.SetPositionAndRotation(
-            target.position + rotation * offset,
+            pivot + rotation * offset,
             rotation
         );
     }
 
     private void OnDisable()
     {
+        followReady = false;
         UnlockCursor();
     }
 

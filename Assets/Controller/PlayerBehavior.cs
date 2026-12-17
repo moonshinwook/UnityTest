@@ -18,6 +18,10 @@ public class SimplePlayer : MonoBehaviour
 
     [SerializeField, Range(0f, 1f)] public float MatchEndTime = 0.1f;
     [SerializeField]private float rotationSpeed = 540f;
+    [SerializeField] private float assassinationRotationSpeed = 720f;
+    [SerializeField] private float assassinationAngleTolerance = 5f;
+    [SerializeField] private float orbitRadius = 0.85f;
+    [SerializeField] private float warpLead = 0.22f;
     private Keyboard keyboard = Keyboard.current;
 
     private float assassinationStartDistance = 1.4f;
@@ -76,22 +80,22 @@ public class SimplePlayer : MonoBehaviour
             TryAssassination();
         }
 
-        if (!bIsApproaching && !animator.GetBool("IsAssassinating"))
-        {
-            Move();
-        }
+        if (animator.GetBool("IsAssassinating"))
+            return;
 
-
-        if (keyboard != null && keyboard.rKey.wasPressedThisFrame &&
-            !animator.GetBool("IsAssassinating"))
+        if (!bisSpeedDown && keyboard != null &&
+            keyboard.rKey.wasPressedThisFrame)
         {
             bIsApproaching = true;
         }
 
-        if(bIsApproaching == true)
+        if (bIsApproaching)
         {
             ApproachToAssassination();
-            return;
+        }
+        else
+        {
+            Move();
         }
 
 
@@ -101,56 +105,7 @@ public class SimplePlayer : MonoBehaviour
     {
         if (bisSpeedDown)
         {
-            if (targetEnemy == null || AssassinationPoint == null)
-            {
-                bisSpeedDown = false;
-                currentSpeed = 0f;
-                animator.SetFloat("MoveX", 0f);
-                animator.SetFloat("MoveY", 0f);
-                return;
-            }
-
-            currentSpeed = Mathf.MoveTowards(
-                currentSpeed,
-                0f,
-                deceleration * Time.deltaTime);
-
-            Vector3 assassinationOffset =  AssassinationPoint.position - transform.position;
-            assassinationOffset.y = 0f;
-
-            Vector3 brakingDirection = lastMoveDirection.normalized;
-
-            float remainingDistance = Mathf.Max(
-                0f,
-                Vector3.Dot(assassinationOffset, brakingDirection));
-
-            float step = Mathf.Min(
-                currentSpeed * Time.deltaTime,
-                remainingDistance);
-
-            transform.position += brakingDirection * step;
-
-            if (step >= remainingDistance)
-            {
-                currentSpeed = 0f;
-            }
-
-            Vector3 slowingDirection =
-                transform.InverseTransformDirection(lastMoveDirection);
-
-            float speedRatio = moveSpeed > 0f ? currentSpeed / moveSpeed : 0f;
-
-            animator.SetFloat("MoveX", slowingDirection.x * speedRatio,
-                0.1f, Time.deltaTime);
-
-            animator.SetFloat("MoveY", slowingDirection.z * speedRatio,
-                0.1f, Time.deltaTime);
-
-            if (currentSpeed <= 1.2f)
-            {
-                StartAssassination();
-            }
-
+            MoveAroundEnemy();
             return;
         }
 
@@ -174,13 +129,12 @@ public class SimplePlayer : MonoBehaviour
         Vector2 input = Vector2.ClampMagnitude(new Vector2(x, z), 1f);
         Vector3 moveDirection = cameraYaw * new Vector3(input.x, 0f, input.y);
 
-        bool running = z > 0f && x == 0f &&
+        bool running = z >= 0f && input.sqrMagnitude > 0.001f &&
             (keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed);
 
         if (input.sqrMagnitude > 0.001f)
         {
             currentSpeed = running ? moveSpeed * 2f : moveSpeed;
-            lastMoveDirection = moveDirection;
 
             transform.rotation = Quaternion.RotateTowards(
                 transform.rotation,
@@ -194,27 +148,11 @@ public class SimplePlayer : MonoBehaviour
             currentSpeed = 0f;
         }
 
+        // BS_Walk uses a unit radius for jogs and a radius of two for runs.
         Vector3 localMove = transform.InverseTransformDirection(moveDirection);
-
-
-        animator.SetFloat("MoveX", running ? 0f : localMove.x,
-            0.1f, Time.deltaTime);
-
-        animator.SetFloat("MoveY", running ? 2f : localMove.z,
-            0.1f, Time.deltaTime);
-
-        Vector3 offset = targetEnemy.transform.position - transform.position;
-        offset.y = 0f;
-        float currentdistance = offset.magnitude;
-
-        if (currentdistance <= assassinationStartDistance)
-        {
-            Debug.Log("암살 가능 거리 내에 있습니다.");
-        }
-        else
-        {
-            Debug.Log("암살 가능 거리 밖에 있습니다.");
-        }
+        float blendRadius = running ? 2f : 1f;
+        animator.SetFloat("MoveX", localMove.x * blendRadius, 0.1f, Time.deltaTime);
+        animator.SetFloat("MoveY", localMove.z * blendRadius, 0.1f, Time.deltaTime);
     }
 
     public void TryAssassination()
@@ -242,13 +180,7 @@ public class SimplePlayer : MonoBehaviour
         }
 
         bIsApproaching = false;
-        if (currentSpeed > 0f)
-        {
-            bisSpeedDown = true;
-            return;
-        }
-
-        StartAssassination();
+        bisSpeedDown = true;
     }
 
     private void StartAssassination()
@@ -303,14 +235,174 @@ public class SimplePlayer : MonoBehaviour
 
         animator.MatchTarget(
             AssassinationPoint.position,
-            AssassinationPoint.rotation,
+            AssassinationPoint.rotation, 
             AvatarTarget.Root,
             new MatchTargetWeightMask(
                 new Vector3(1f, 0f, 1f), 1f),
             startTime,
             MatchEndTime
         );
-    }    
+    }
+
+    private static Vector3 Flat(Vector3 v)
+    {
+        v.y = 0f;
+        return v;
+    }
+
+    private void FaceEnemy(Vector3 toEnemy)
+    {
+        if (toEnemy.sqrMagnitude < 0.000001f)
+            return;
+
+        Quaternion targetRotation =
+            Quaternion.LookRotation(toEnemy);
+
+        transform.rotation = Quaternion.RotateTowards(
+            transform.rotation,
+            targetRotation,
+            assassinationRotationSpeed * Time.deltaTime
+        );
+    }
+
+    private void AnimateStep(Vector3 delta)
+    {
+        Vector3 local =
+            transform.InverseTransformDirection(delta)
+            / Mathf.Max(moveSpeed * Time.deltaTime, 0.00001f);
+
+        animator.SetFloat(
+            "MoveX",
+            local.x,
+            0.08f,
+            Time.deltaTime
+        );
+
+        animator.SetFloat(
+            "MoveY",
+            local.z,
+            0.08f,
+            Time.deltaTime
+        );
+    }
+
+    private void MoveAroundEnemy()
+    {
+        if (targetEnemy == null ||
+            AssassinationPoint == null ||
+            moveSpeed <= 0f)
+        {
+            StopApproach();
+            return;
+        }
+
+        Vector3 center = targetEnemy.transform.position;
+
+        Vector3 radial = Flat(transform.position - center);
+
+        Vector3 goal = Flat(AssassinationPoint.position - center);
+
+        float radius = radial.magnitude;
+
+        if (goal.sqrMagnitude < 0.0001f)
+        {
+            Debug.LogWarning(
+                "AssassinationPoint를 적의 뒤쪽에 배치하세요.", this);
+
+            StopApproach();
+            return;
+        }
+
+        Vector3 dir = radius > 0.001f
+            ? radial / radius
+            : goal.normalized;
+
+        float angle = Vector3.SignedAngle(
+            dir,
+            goal.normalized,
+            Vector3.up
+        );
+
+        if (Mathf.Abs(angle) > 179.99f)
+            angle = 180f;
+
+        float endRadius = goal.magnitude + warpLead;
+
+        float desiredRadius = Mathf.SmoothStep(
+            endRadius,
+            Mathf.Max(endRadius, orbitRadius),
+            Mathf.Clamp01(Mathf.Abs(angle) / 60f)
+        );
+
+        float dt = Time.deltaTime;
+        float brake = Mathf.Max(0.1f, deceleration);
+        float arc = angle * Mathf.Deg2Rad * Mathf.Max(radius, 0.1f);
+
+        Vector2 remaining = new Vector2(
+            desiredRadius - radius,
+            arc
+        );
+
+        float speed = Mathf.Min(
+            moveSpeed * 1.3f,
+            Mathf.Sqrt(2f * brake * remaining.magnitude)
+        );
+
+        currentSpeed = Mathf.MoveTowards(
+            currentSpeed,
+            speed,
+            brake * dt
+        );
+
+        Vector2 step = Vector2.ClampMagnitude(
+            remaining,
+            currentSpeed * dt
+        );
+
+        float turn = Mathf.Clamp(
+            step.y / Mathf.Max(radius, 0.1f) * Mathf.Rad2Deg,
+            -180f * dt,
+            180f * dt
+        );
+
+        Vector3 next =
+            Quaternion.AngleAxis(turn, Vector3.up)
+            * dir
+            * (radius + step.x);
+
+        Vector3 delta = next - radial;
+
+        transform.position += delta;
+
+        FaceEnemy(-next);
+
+        AnimateStep(delta);
+
+    
+        Vector3 entry = goal.normalized * endRadius;
+
+        float facingError = Vector3.Angle(
+            Flat(transform.forward),
+            -goal
+        );
+
+        if (Vector3.Distance(next, entry) <= 0.04f &&
+            facingError <= assassinationAngleTolerance &&
+            currentSpeed <= 1.2f)
+        {
+            StartAssassination();
+        }
+    }
+
+    private void StopApproach()
+    {
+        bIsApproaching = false;
+        bisSpeedDown = false;
+        currentSpeed = 0f;
+
+        animator.SetFloat("MoveX", 0f);
+        animator.SetFloat("MoveY", 0f);
+    }
 
     public void ApproachToAssassination()
     {
