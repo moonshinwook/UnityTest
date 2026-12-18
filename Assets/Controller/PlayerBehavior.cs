@@ -111,7 +111,7 @@ public class SimplePlayer : MonoBehaviour
         Vector2 input = Vector2.ClampMagnitude(new Vector2(x, z), 1f);
         Vector3 moveDirection = cameraYaw * new Vector3(input.x, 0f, input.y);
 
-        bool running = z > 0f && x == 0f &&
+        bool running = input.sqrMagnitude > 0.001f &&
             (keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed);
 
         currentSpeed = running ? moveSpeed * 2f : moveSpeed;
@@ -129,10 +129,12 @@ public class SimplePlayer : MonoBehaviour
         Vector3 localMove = transform.InverseTransformDirection(moveDirection);
 
 
-        animator.SetFloat("MoveX", running ? 0f : localMove.x,
+        float multiplier = running ? 2f : 1f;
+
+        animator.SetFloat("MoveX", localMove.x * multiplier,
             0.1f, Time.deltaTime);
 
-        animator.SetFloat("MoveY", running ? 2f : localMove.z,
+        animator.SetFloat("MoveY", localMove.z * multiplier,
             0.1f, Time.deltaTime);
 
         Vector3 offset = targetEnemy.transform.position - transform.position;
