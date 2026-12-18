@@ -1247,6 +1247,10 @@ PrefabInstance:
       value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 3171569881507529382, guid: 93e83d77309ca0b45930ce377b5a6d17, type: 3}
+      propertyPath: arrivalDistance
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3171569881507529382, guid: 93e83d77309ca0b45930ce377b5a6d17, type: 3}
       propertyPath: cameraTransform
       value: 
       objectReference: {fileID: 1873258475}
@@ -1254,6 +1258,10 @@ PrefabInstance:
       propertyPath: AssassinationPoint
       value: 
       objectReference: {fileID: 2044097988}
+    - target: {fileID: 3171569881507529382, guid: 93e83d77309ca0b45930ce377b5a6d17, type: 3}
+      propertyPath: AssassinationRange
+      value: 3.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -1276,7 +1284,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 740313141218999487, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 740313141218999487, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1284,7 +1292,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 740313141218999487, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 2
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 740313141218999487, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
       propertyPath: m_LocalRotation.w

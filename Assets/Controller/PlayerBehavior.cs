@@ -7,26 +7,27 @@ public class SimplePlayer : MonoBehaviour
 {
     [SerializeField] private Animator animator;
     [SerializeField] private float moveSpeed = 2.5f;
-    [SerializeField] private float AssassinationRange = 1.5f;
+    [SerializeField] private float AssassinationRange = 3.5f;
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private SimpleEnemy targetEnemy;
     [SerializeField] private Transform AssassinationPoint;
     [SerializeField] private GameObject crosshairUI;
     [SerializeField] private Camera aimCamera;
-    [SerializeField] private float detectionDistance = 20f;
-    [SerializeField] private LayerMask detectionMask = ~0;
-
+    private float detectionDistance = 20f;
+    private LayerMask detectionMask = ~0;
     [SerializeField, Range(0f, 1f)] public float MatchEndTime = 0.1f;
-    [SerializeField]private float rotationSpeed = 540f;
+    private float rotationSpeed = 540f;
     private Keyboard keyboard = Keyboard.current;
+    [SerializeField] private float currentEnemyDistance;
+    [SerializeField] private float currentPointDistance;
+
+    [SerializeField] private float arrivalDistance = 0.15f;
 
     private float assassinationStartDistance = 1.4f;
-
     private bool bIsApproaching = false;
     private Image crosshairImage;
     private Color defaultCrosshairColor;
     private float currentSpeed;
-
 
     private void Start()
     {
@@ -53,6 +54,7 @@ public class SimplePlayer : MonoBehaviour
 
     private void Update()
     {
+        UpdateDistance();
         bool isEnemyDetected = Crosshair();
 
         if (crosshairImage != null)
@@ -61,31 +63,24 @@ public class SimplePlayer : MonoBehaviour
                 ? new Color(0f, 1f, 0f, defaultCrosshairColor.a)
                 : defaultCrosshairColor;
         }
-
-        keyboard = Keyboard.current;
-        if (keyboard != null && keyboard.eKey.wasPressedThisFrame)
+        if (keyboard != null && keyboard.eKey.wasPressedThisFrame
+            && !bIsApproaching)
         {
             TryAssassination();
         }
 
-        if (!bIsApproaching && !animator.GetBool("IsAssassinating"))
+        if (animator.GetBool("bIsAssassinating"))
         {
-            Move();
+            return;
         }
 
-
-        if (keyboard != null && keyboard.rKey.wasPressedThisFrame &&
-            !animator.GetBool("IsAssassinating"))
-        {
-            bIsApproaching = true;
-        }
-
-        if(bIsApproaching == true)
+        if (bIsApproaching)
         {
             ApproachToAssassination();
             return;
         }
 
+        Move();
 
     }
 
@@ -137,19 +132,6 @@ public class SimplePlayer : MonoBehaviour
         animator.SetFloat("MoveY", localMove.z * multiplier,
             0.1f, Time.deltaTime);
 
-        Vector3 offset = targetEnemy.transform.position - transform.position;
-        offset.y = 0f;
-        float currentdistance = offset.magnitude;
-
-        if (currentdistance <= assassinationStartDistance)
-        {
-            Debug.Log("암살 가능 거리 내에 있습니다.");
-        }
-        else
-        {
-            Debug.Log("암살 가능 거리 밖에 있습니다.");
-        }
-
     }
 
     public void TryAssassination()
@@ -161,35 +143,26 @@ public class SimplePlayer : MonoBehaviour
             return;
         }
 
-        Vector3 offset = targetEnemy.transform.position - transform.position;
-        offset.y = 0f;
-        float currentdistance = offset.magnitude;
-
-        if(animator.GetBool("IsAssassinating") == true)
+        if(animator.GetBool("bIsAssassinating") == true || bIsApproaching)
         {
             Debug.Log("이미 암살 중입니다.");
             return;
         }
 
-        if(currentdistance > AssassinationRange || !Crosshair())
+        if(currentEnemyDistance > AssassinationRange || !Crosshair())
         {
             return;
         }
 
-        bIsApproaching = false;
-        animator.SetBool("IsAssassinating", true);
+        bIsApproaching = true;
 
-        animator.applyRootMotion = true;
-        animator.Play("Base Layer.Assassination");
 
-        MotionWarping();
-        targetEnemy.Die();
     }
 
     public void EndAssassination()
     {
         animator.applyRootMotion = false;
-        animator.SetBool("IsAssassinating", false);
+        animator.SetBool("bIsAssassinating", false);
     }
 
     public void MotionWarping()
@@ -208,7 +181,8 @@ public class SimplePlayer : MonoBehaviour
 
     public void ApproachToAssassination()
     {
-        if (targetEnemy == null || moveSpeed <= 0f)
+
+        if (targetEnemy == null || AssassinationPoint == null || moveSpeed <= 0f)
         {
             bIsApproaching = false;
             animator.SetFloat("MoveX", 0f);
@@ -216,53 +190,57 @@ public class SimplePlayer : MonoBehaviour
             return;
         }
 
-        Vector3 offset = targetEnemy.transform.position - transform.position;
-        offset.y = 0f;
+        Vector3 targetPosition = AssassinationPoint.position;
+        targetPosition.y = transform.position.y;
 
+        Vector3 offset = targetPosition - transform.position;
 
-        float currentdistance = offset.magnitude;
-        float stopDistance = assassinationStartDistance;
-
-        if (currentdistance <= stopDistance)
+        if (currentPointDistance > arrivalDistance)
         {
-            bIsApproaching = false;
-            animator.SetFloat("MoveX", 0f);
-            animator.SetFloat("MoveY", 0f);
-            TryAssassination();
-            return;
-        }
-
-        if (currentdistance > stopDistance)
-        {
-            float step = Mathf.Min(
-                moveSpeed * Time.deltaTime,
-                currentdistance - stopDistance
+            transform.rotation = Quaternion.RotateTowards(
+                transform.rotation,
+                Quaternion.LookRotation(offset.normalized),
+                rotationSpeed * Time.deltaTime
             );
 
-            transform.rotation = Quaternion.LookRotation(offset.normalized);
+            transform.position = Vector3.MoveTowards(
+                transform.position,
+                targetPosition,
+                currentSpeed * Time.deltaTime
+            );
+
+            float multiplier = currentSpeed / moveSpeed;
 
             animator.SetFloat("MoveX", 0f, 0.1f, Time.deltaTime);
-            animator.SetFloat("MoveY", 1f, 0.1f, Time.deltaTime);
 
-            transform.Translate(Vector3.forward * step, Space.Self);
+            animator.SetFloat("MoveY", multiplier, 0.1f, Time.deltaTime);
 
-            offset = targetEnemy.transform.position - transform.position;
-            offset.y = 0f;
-            currentdistance = offset.magnitude;
-        }
-
-        if (currentdistance <= stopDistance + 0.001f)
-        {
-            bIsApproaching = false; 
-
-            animator.SetFloat("MoveX", 0f);
-            animator.SetFloat("MoveY", 0f);
-
-            TryAssassination();
             return;
         }
 
-        
+        transform.position = targetPosition;
+
+        bIsApproaching = false;
+
+
+        Debug.Log("암살 포인트 도착");
+
+        animator.SetBool("bIsAssassinating", true);
+
+        animator.SetFloat("MoveX", 0f);
+        animator.SetFloat("MoveY", 0f);
+
+        transform.rotation = Quaternion.Euler(
+            0f,
+            AssassinationPoint.eulerAngles.y,
+            0f
+        );
+
+        animator.applyRootMotion = true;
+        animator.Play("Base Layer.Assassination", 0, 0f);
+
+        MotionWarping();
+        targetEnemy.Die();
 
     }
 
@@ -284,5 +262,36 @@ public class SimplePlayer : MonoBehaviour
         }
 
         return false;
+    }
+
+    private void UpdateDistance()
+    {
+        if (targetEnemy != null)
+        {
+            Vector3 enemyOffset =
+                targetEnemy.transform.position - transform.position;
+
+            enemyOffset.y = 0f;
+
+            currentEnemyDistance = enemyOffset.magnitude;
+        }
+        else
+        {
+            currentEnemyDistance = float.PositiveInfinity;
+        }
+
+        if (AssassinationPoint != null)
+        {
+            Vector3 pointOffset =
+                AssassinationPoint.position - transform.position;
+
+            pointOffset.y = 0f;
+
+            currentPointDistance = pointOffset.magnitude;
+        }
+        else
+        {
+            currentPointDistance = float.PositiveInfinity;
+        }
     }
 }
