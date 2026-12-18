@@ -388,7 +388,7 @@ public class SimplePlayer : MonoBehaviour
         {
             Debug.Log("패링 성공");
 
-            animator.Play("Base Layer.DodgingRight", 0, 0f);
+            animator.Play("Base Layer.DodgingBack", 0, 0f);
             yield return attackRotation;
 
             StartAssassination();
