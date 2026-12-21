@@ -23,6 +23,7 @@ public class SimplePlayer : MonoBehaviour
     [SerializeField] private float currentEnemyDistance;
     [SerializeField] private float currentPointDistance;
     private bool bparringTime;
+    public bool IsParring => bparringTime;
     private bool bIsApproaching = false;
     private Image crosshairImage;
     private Color defaultCrosshairColor;
@@ -182,13 +183,21 @@ public class SimplePlayer : MonoBehaviour
             return;
         }
 
-        if(animator.GetBool("bIsAssassinating") == true || bIsApproaching)
+        if (!Crosshair(true))
+        {
+            return;
+        }
+
+
+        if (animator.GetBool("bIsAssassinating") == true || bIsApproaching)
         {
             Debug.Log("이미 암살 중입니다.");
             return;
         }
 
-        if(currentEnemyDistance > AssassinationRange || !Crosshair())
+        UpdateDistance();
+
+        if (currentEnemyDistance > AssassinationRange)
         {
             return;
         }
@@ -303,19 +312,18 @@ public class SimplePlayer : MonoBehaviour
         bparringTime = true;
 
         bool parringSuccess = false;
+        bool inputConfirmed = false;
 
         Quaternion originalRotation =
             targetEnemy.transform.rotation;
 
         Vector3 direction =
             transform.position - targetEnemy.transform.position;
-
         direction.y = 0f;
 
         if (direction.sqrMagnitude > 0.001f)
         {
-            targetEnemy.transform.rotation =
-                Quaternion.LookRotation(direction);
+            targetEnemy.transform.rotation = Quaternion.LookRotation(direction);
             transform.rotation = Quaternion.LookRotation(-direction);
         }
 
@@ -339,8 +347,7 @@ public class SimplePlayer : MonoBehaviour
         }
 
         AnimationClip attackClip = clipInfo[0].clip;
-        Coroutine attackRotation = StartCoroutine(targetEnemy.AttackRotation(originalRotation));
-
+ 
         while (true)
         {
             AnimatorStateInfo stateInfo =
@@ -357,28 +364,37 @@ public class SimplePlayer : MonoBehaviour
                 attackClip.frameRate
             );
 
-            if (currentFrame > 37)
+
+            if (!inputConfirmed && currentFrame <= 33)
             {
-                break;
+                mouse = Mouse.current;
+
+                if (mouse != null)
+                {
+                    if (mouse.rightButton.wasPressedThisFrame ||
+                        mouse.middleButton.wasPressedThisFrame ||
+                        mouse.forwardButton.wasPressedThisFrame ||
+                        mouse.backButton.wasPressedThisFrame)
+                    {
+                        parringSuccess = false;
+                        inputConfirmed = true;
+
+                        Debug.Log($"패링 실패 입력 : {currentFrame}프레임");
+                    }
+
+                    else if (mouse.leftButton.wasPressedThisFrame)
+                    {
+                        parringSuccess = true;
+                        inputConfirmed = true;
+
+                        Debug.Log($"패링 성공 입력 : {currentFrame}프레임");
+                    }
+                }
             }
 
-            mouse = Mouse.current;
-
-            if (mouse != null)
+            if (currentFrame >= 33)
             {
-                if (mouse.rightButton.wasPressedThisFrame ||
-                    mouse.middleButton.wasPressedThisFrame ||
-                    mouse.forwardButton.wasPressedThisFrame ||
-                    mouse.backButton.wasPressedThisFrame)
-                {
-                    break;
-                }
-
-                if (mouse.leftButton.wasPressedThisFrame)
-                {
-                    parringSuccess = true;
-                    break;
-                }
+                break;
             }
 
             yield return null;
@@ -389,7 +405,11 @@ public class SimplePlayer : MonoBehaviour
             Debug.Log("패링 성공");
 
             animator.Play("Base Layer.DodgingBack", 0, 0f);
-            yield return attackRotation;
+
+            while (enemyAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
+            {
+                yield return null;
+            }
 
             StartAssassination();
         }
@@ -427,7 +447,7 @@ public class SimplePlayer : MonoBehaviour
     }
 
 
-    public bool Crosshair()
+    public bool Crosshair(bool setTarget = false)
     {
         if (aimCamera == null)
         {
@@ -440,8 +460,19 @@ public class SimplePlayer : MonoBehaviour
         detectionDistance, detectionMask,
         QueryTriggerInteraction.Ignore))
         {
-            
-            return hit.collider.GetComponentInParent<SimpleEnemy>() != null;
+            SimpleEnemy enemy =
+               hit.collider.GetComponentInParent<SimpleEnemy>();
+
+            if (enemy == null || enemy.bisDead)
+                return false;
+
+            if (setTarget)
+            {
+                targetEnemy = enemy;
+                AssassinationPoint = enemy.transform.Find("AssassinationPoint");
+            }
+
+            return true;
         }
 
         return false;

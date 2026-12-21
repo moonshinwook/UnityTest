@@ -3,13 +3,17 @@ using UnityEngine.InputSystem;
 
 public class CameraMove : MonoBehaviour
 {
-    [SerializeField] private Transform MainCamera;
+    [SerializeField] private Camera MainCamera;
     [SerializeField] private Transform target;
     [SerializeField] private Vector3 offset = new Vector3(0.5f, 0f, -3f);
     [SerializeField] private float sensitivity = 0.15f;
     [SerializeField] private float minPitch = -30f;
     [SerializeField] private float maxPitch = 70f;
 
+    [SerializeField] private float parringFOV = 37f;
+    [SerializeField] private float zoomSpeed = 35f;
+    private SimplePlayer player;
+    private float defaultFOV;
 
     private float yaw;
     private float pitch;
@@ -28,6 +32,10 @@ public class CameraMove : MonoBehaviour
             enabled = false;
             return;
         }
+
+        player = target.GetComponentInParent<SimplePlayer>();
+        defaultFOV = MainCamera.fieldOfView;
+
         yaw = target.eulerAngles.y;
         pitch = Mathf.Clamp(
             Mathf.DeltaAngle(0f, target.eulerAngles.x),
@@ -77,20 +85,40 @@ public class CameraMove : MonoBehaviour
             return;
 
         ApplyCameraPose();
+
+        if (player != null)
+        {
+            float targetFOV = player.IsParring
+                ? parringFOV
+                : defaultFOV;
+
+            MainCamera.fieldOfView = Mathf.MoveTowards(
+                MainCamera.fieldOfView,
+                targetFOV,
+                zoomSpeed * Time.deltaTime
+            );
+        }
+
     }
 
     private void ApplyCameraPose()
     {
         Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
 
-        MainCamera.SetPositionAndRotation(
-            target.position + rotation * offset,
-            rotation
-        );
+        MainCamera.transform.SetPositionAndRotation(
+                target.position + rotation * offset,
+                rotation
+                );
     }
 
     private void OnDisable()
     {
+
+        if (MainCamera != null && defaultFOV > 0f)
+        {
+            MainCamera.fieldOfView = defaultFOV;
+        }
+
         UnlockCursor();
     }
 
