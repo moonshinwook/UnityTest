@@ -18,9 +18,8 @@ public class SimpleEnemy : MonoBehaviour
         }
 
         isDead = true;
-        
-        animator.Play("Base Layer.Choke", 0, 0f);
-        GetComponent<CapsuleCollider>().isTrigger = true;
+
+        animator.SetBool("bIsAssassinating", true);
 
     }
 }

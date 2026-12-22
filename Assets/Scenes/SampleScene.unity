@@ -1260,7 +1260,7 @@ PrefabInstance:
       objectReference: {fileID: 2044097988}
     - target: {fileID: 3171569881507529382, guid: 93e83d77309ca0b45930ce377b5a6d17, type: 3}
       propertyPath: AssassinationRange
-      value: 3.5
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1324,7 +1324,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2715622509689771125, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.375
+      value: -0.335
       objectReference: {fileID: 0}
     - target: {fileID: 7834156183969487321, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
       propertyPath: Player

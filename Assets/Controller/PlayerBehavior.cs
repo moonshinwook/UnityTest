@@ -16,14 +16,12 @@ public class SimplePlayer : MonoBehaviour
     private float detectionDistance = 20f;
     private LayerMask detectionMask = ~0;
     [SerializeField, Range(0f, 1f)] public float MatchEndTime = 0.1f;
-    private float rotationSpeed = 540f;
+    private float rotationSpeed = 600f;
     private Keyboard keyboard = Keyboard.current;
     [SerializeField] private float currentEnemyDistance;
     [SerializeField] private float currentPointDistance;
 
     [SerializeField] private float arrivalDistance = 0.15f;
-
-    private float assassinationStartDistance = 1.4f;
     private bool bIsApproaching = false;
     private Image crosshairImage;
     private Color defaultCrosshairColor;
@@ -49,7 +47,6 @@ public class SimplePlayer : MonoBehaviour
         }
 
         animator.applyRootMotion = false;
-        animator.Play("Base Layer.BS_Walk", 0, 0f);
     }
 
     private void Update()
@@ -71,6 +68,18 @@ public class SimplePlayer : MonoBehaviour
 
         if (animator.GetBool("bIsAssassinating"))
         {
+            if (!animator.IsInTransition(0) &&
+                animator.GetCurrentAnimatorStateInfo(0)
+                        .IsName("Base Layer.Assassination") &&
+                !animator.isMatchingTarget)
+            {
+                AnimatorStateInfo state =
+                    animator.GetCurrentAnimatorStateInfo(0);
+
+                if (state.normalizedTime < MatchEndTime)
+                    MotionWarping();
+            }
+
             return;
         }
 
@@ -79,6 +88,8 @@ public class SimplePlayer : MonoBehaviour
             ApproachToAssassination();
             return;
         }
+
+
 
         Move();
 
@@ -167,8 +178,6 @@ public class SimplePlayer : MonoBehaviour
 
     public void MotionWarping()
     {
-        animator.Update(0f);
-
         animator.MatchTarget(
             AssassinationPoint.position,
             AssassinationPoint.rotation,
@@ -193,15 +202,19 @@ public class SimplePlayer : MonoBehaviour
         Vector3 targetPosition = AssassinationPoint.position;
         targetPosition.y = transform.position.y;
 
-        Vector3 offset = targetPosition - transform.position;
+        Vector3 offset = targetEnemy.transform.position - transform.position;
+        offset.y = 0f;
 
         if (currentPointDistance > arrivalDistance)
         {
-            transform.rotation = Quaternion.RotateTowards(
-                transform.rotation,
-                Quaternion.LookRotation(offset.normalized),
-                rotationSpeed * Time.deltaTime
-            );
+            if (offset.sqrMagnitude > 0.0001f)
+            {
+                transform.rotation = Quaternion.RotateTowards(
+                    transform.rotation,
+                    Quaternion.LookRotation(offset.normalized),
+                    rotationSpeed * Time.deltaTime
+                );
+            }
 
             transform.position = Vector3.MoveTowards(
                 transform.position,
@@ -218,30 +231,21 @@ public class SimplePlayer : MonoBehaviour
             return;
         }
 
-        transform.position = targetPosition;
-
-        bIsApproaching = false;
-
+        if(currentPointDistance <= arrivalDistance)
+        {
+            bIsApproaching = false;
+        }
 
         Debug.Log("암살 포인트 도착");
 
+        animator.applyRootMotion = true;
         animator.SetBool("bIsAssassinating", true);
 
         animator.SetFloat("MoveX", 0f);
         animator.SetFloat("MoveY", 0f);
 
-        transform.rotation = Quaternion.Euler(
-            0f,
-            AssassinationPoint.eulerAngles.y,
-            0f
-        );
-
-        animator.applyRootMotion = true;
-        animator.Play("Base Layer.Assassination", 0, 0f);
-
-        MotionWarping();
+        targetEnemy.GetComponent<CapsuleCollider>().isTrigger = true;
         targetEnemy.Die();
-
     }
 
     public bool Crosshair()
