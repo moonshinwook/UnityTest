@@ -5,6 +5,8 @@ public class SimpleEnemy : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private SimplePlayer Player;
 
+    private static readonly int Parried = Animator.StringToHash("Parried");
+
     private bool canParry;
     private bool parrySuccess;
     private bool hitProcessed;
@@ -16,6 +18,7 @@ public class SimpleEnemy : MonoBehaviour
         if (isDead || isAttacking)
             return;
 
+        animator.ResetTrigger(Parried);
         isAttacking = true;
         canParry = false;
         parrySuccess = false;
@@ -39,6 +42,7 @@ public class SimpleEnemy : MonoBehaviour
             hitProcessed || isDead)
             return false;
 
+        animator.SetTrigger(Parried);
         parrySuccess = true;
         canParry = false;
 
@@ -72,6 +76,7 @@ public class SimpleEnemy : MonoBehaviour
         if (isDead)
             return;
 
+        animator.ResetTrigger(Parried);
         isDead = true;
         canParry = false;
         isAttacking = false;
