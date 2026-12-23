@@ -5,10 +5,9 @@ public class SimpleEnemy : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private SimplePlayer Player;
 
-    private bool isDead;
     public void Die()
     {
-        if (isDead)
+        if (animator.GetBool("bIsDead"))
             return;
 
         if (animator == null)
@@ -17,9 +16,9 @@ public class SimpleEnemy : MonoBehaviour
             return;
         }
 
-        isDead = true;
 
-        animator.SetBool("bIsAssassinating", true);
+        animator.SetBool("bIsAttacking", true);
 
+        animator.SetBool("bIsDead", true);
     }
 }

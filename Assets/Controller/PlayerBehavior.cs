@@ -11,7 +11,7 @@ public class SimplePlayer : MonoBehaviour
     [SerializeField] private float AssassinationRange = 3.5f;
     [SerializeField] private Camera mainCamera;
     [SerializeField] private SimpleEnemy targetEnemy;
-    [SerializeField] private Transform assassinationPoint;
+    [SerializeField] private Transform TargetPoint;
     [SerializeField] private GameObject crosshairUI;
     [SerializeField] private float currentEnemyDistance;
     [SerializeField] private float arrivalDistance = 0.15f;
@@ -70,14 +70,14 @@ public class SimplePlayer : MonoBehaviour
         if (keyboard != null && keyboard.eKey.wasPressedThisFrame
             && !bIsApproaching)
         {
-            TryAssassination();
+            TryParring();
         }
 
         if (animator.GetBool("bIsAssassinating"))
         {
             if (!animator.IsInTransition(0) &&
                 animator.GetCurrentAnimatorStateInfo(0)
-                        .IsName("Base Layer.Assassination") &&
+                        .IsName("Base Layer.AttackIdle") &&
                 !animator.isMatchingTarget)
             {
                 AnimatorStateInfo state =
@@ -152,10 +152,10 @@ public class SimplePlayer : MonoBehaviour
 
     }
 
-    public void TryAssassination()
+    public void TryParring()
     {
 
-        if (targetEnemy == null || assassinationPoint == null)
+        if (targetEnemy == null || TargetPoint == null)
         {
             Debug.LogError("Target Enemy와 Assassination Point를 연결해 주세요.", this);
             return;
@@ -186,19 +186,21 @@ public class SimplePlayer : MonoBehaviour
     public void MotionWarping()
     {
         animator.MatchTarget(
-            assassinationPoint.position,
-            assassinationPoint.rotation,
+            TargetPoint.position,
+            TargetPoint.rotation,
             AvatarTarget.Root,
             new MatchTargetWeightMask(new Vector3(1f, 0f, 1f), 1f),
             0f,
             matchEndTime
         );
+
+        return;
     }    
 
     public void ApproachToAssassination()
     {
 
-        if (targetEnemy == null || assassinationPoint == null || moveSpeed <= 0f)
+        if (targetEnemy == null || TargetPoint == null || moveSpeed <= 0f)
         {
             bIsApproaching = false;
             animator.SetFloat("MoveX", 0f);
@@ -206,7 +208,7 @@ public class SimplePlayer : MonoBehaviour
             return;
         }
 
-        Vector3 targetPosition = assassinationPoint.position;
+        Vector3 targetPosition = TargetPoint.position;
         targetPosition.y = transform.position.y;
 
         Vector3 offset = targetEnemy.transform.position - transform.position;
@@ -244,6 +246,14 @@ public class SimplePlayer : MonoBehaviour
         }
 
         Debug.Log("암살 포인트 도착");
+
+        Vector3 finalPosition = TargetPoint.position;
+        finalPosition.y = transform.position.y;
+
+        transform.SetPositionAndRotation(
+            finalPosition,
+            TargetPoint.rotation
+        );
 
         animator.applyRootMotion = true;
         animator.SetBool("bIsAssassinating", true);
@@ -291,10 +301,10 @@ public class SimplePlayer : MonoBehaviour
             currentEnemyDistance = float.PositiveInfinity;
         }
 
-        if (assassinationPoint != null)
+        if (TargetPoint != null)
         {
             Vector3 pointOffset =
-                assassinationPoint.position - transform.position;
+                TargetPoint.position - transform.position;
 
             pointOffset.y = 0f;
 

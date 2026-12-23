@@ -1167,7 +1167,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44f6c9421882c26478a10fab65ec749a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MainCamera: {fileID: 1873258475}
+  MainCamera: {fileID: 1873258478}
   target: {fileID: 1190276397}
   offset: {x: 0.55, y: 0.15, z: -2}
   sensitivity: 0.15
@@ -1239,6 +1239,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1873258478}
     - target: {fileID: 3171569881507529382, guid: 93e83d77309ca0b45930ce377b5a6d17, type: 3}
+      propertyPath: TargetPoint
+      value: 
+      objectReference: {fileID: 2044097988}
+    - target: {fileID: 3171569881507529382, guid: 93e83d77309ca0b45930ce377b5a6d17, type: 3}
       propertyPath: crosshairUI
       value: 
       objectReference: {fileID: 456175473}
@@ -1251,8 +1255,12 @@ PrefabInstance:
       value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 3171569881507529382, guid: 93e83d77309ca0b45930ce377b5a6d17, type: 3}
+      propertyPath: matchEndTime
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3171569881507529382, guid: 93e83d77309ca0b45930ce377b5a6d17, type: 3}
       propertyPath: arrivalDistance
-      value: 0.15
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 3171569881507529382, guid: 93e83d77309ca0b45930ce377b5a6d17, type: 3}
       propertyPath: cameraTransform
@@ -1304,7 +1312,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 740313141218999487, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 740313141218999487, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
       propertyPath: m_LocalRotation.x
@@ -1312,7 +1320,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 740313141218999487, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 740313141218999487, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
       propertyPath: m_LocalRotation.z
@@ -1324,15 +1332,43 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 740313141218999487, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 180
       objectReference: {fileID: 0}
     - target: {fileID: 740313141218999487, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2715622509689771125, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715622509689771125, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.335
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715622509689771125, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715622509689771125, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715622509689771125, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715622509689771125, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2715622509689771125, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 7167072008710595083, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
+      propertyPath: m_Name
+      value: TargetPoint
       objectReference: {fileID: 0}
     - target: {fileID: 7834156183969487321, guid: 2af836b203b61e24b97e03a025f86568, type: 3}
       propertyPath: Player
