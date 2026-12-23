@@ -11,13 +11,15 @@ public class SimplePlayer : MonoBehaviour
     [SerializeField] private float AssassinationRange = 3.5f;
     [SerializeField] private Camera mainCamera;
     [SerializeField] private SimpleEnemy targetEnemy;
-    [SerializeField] private Transform TargetPoint;
+    [SerializeField] private Transform arrivePoint;
+    [SerializeField] private Transform targetPoint;
     [SerializeField] private GameObject crosshairUI;
+    [SerializeField] private float arrivalDistance = 0.05f;
     [SerializeField] private float currentEnemyDistance;
-    [SerializeField] private float arrivalDistance = 0.15f;
     [SerializeField] private float currentPointDistance;
-    [SerializeField, Range(0f, 1f)] public float matchEndTime = 0.1f;
+    [SerializeField, Range(0f, 1f)] public float matchEndTime = 0.5667f;
     private Keyboard keyboard = Keyboard.current;
+    private Mouse mouse = Mouse.current;
     private float detectionDistance = 20f;
     private LayerMask detectionMask = ~0;
     private float rotationSpeed = 600f;
@@ -75,18 +77,13 @@ public class SimplePlayer : MonoBehaviour
 
         if (animator.GetBool("bIsAssassinating"))
         {
-            if (!animator.IsInTransition(0) &&
-                animator.GetCurrentAnimatorStateInfo(0)
-                        .IsName("Base Layer.AttackIdle") &&
-                !animator.isMatchingTarget)
+            if (keyboard != null && mouse.leftButton.wasPressedThisFrame && targetEnemy != null)
             {
-                AnimatorStateInfo state =
-                    animator.GetCurrentAnimatorStateInfo(0);
-
-                if (state.normalizedTime < matchEndTime)
-                    MotionWarping();
+                if (targetEnemy.TryParry())
+                {
+                    animator.SetTrigger("Dodge");
+                }
             }
-
             return;
         }
 
@@ -95,9 +92,6 @@ public class SimplePlayer : MonoBehaviour
             ApproachToAssassination();
             return;
         }
-
-
-
         Move();
 
     }
@@ -155,26 +149,24 @@ public class SimplePlayer : MonoBehaviour
     public void TryParring()
     {
 
-        if (targetEnemy == null || TargetPoint == null)
+        if (targetEnemy == null || arrivePoint == null)
         {
-            Debug.LogError("Target Enemy와 Assassination Point를 연결해 주세요.", this);
+            Debug.LogError("Target Enemy와 arrivePoint를 연결해 주세요.", this);
             return;
         }
 
-        if(animator.GetBool("bIsAssassinating") == true || bIsApproaching)
+        if (animator.GetBool("bIsAssassinating") == true || bIsApproaching)
         {
-            Debug.Log("이미 암살 중입니다.");
+            Debug.Log("이미 전투 중입니다.");
             return;
         }
 
-        if(currentEnemyDistance > AssassinationRange || !Crosshair())
+        if (currentEnemyDistance > AssassinationRange || !Crosshair())
         {
             return;
         }
 
         bIsApproaching = true;
-
-
     }
 
     public void EndAssassination()
@@ -185,22 +177,38 @@ public class SimplePlayer : MonoBehaviour
 
     public void MotionWarping()
     {
+        if (targetPoint == null || animator.isMatchingTarget)
+            return;
+
+        AnimatorStateInfo state =
+            animator.GetCurrentAnimatorStateInfo(0);
+
+        if (!state.IsName("Base Layer.FinishAttack"))
+            return;
+
+        if (state.normalizedTime >= matchEndTime)
+            return;
+
+        Vector3 targetPosition = targetPoint.position;
+        targetPosition.y = transform.position.y;
+
         animator.MatchTarget(
-            TargetPoint.position,
-            TargetPoint.rotation,
+            targetPosition,
+            targetPoint.rotation,
             AvatarTarget.Root,
-            new MatchTargetWeightMask(new Vector3(1f, 0f, 1f), 1f),
-            0f,
+            new MatchTargetWeightMask(
+                new Vector3(1f, 0f, 1f),
+                1f
+            ),
+            state.normalizedTime,
             matchEndTime
         );
-
-        return;
-    }    
+    }
 
     public void ApproachToAssassination()
     {
 
-        if (targetEnemy == null || TargetPoint == null || moveSpeed <= 0f)
+        if (targetEnemy == null || arrivePoint == null || moveSpeed <= 0f)
         {
             bIsApproaching = false;
             animator.SetFloat("MoveX", 0f);
@@ -208,8 +216,8 @@ public class SimplePlayer : MonoBehaviour
             return;
         }
 
-        Vector3 targetPosition = TargetPoint.position;
-        targetPosition.y = transform.position.y;
+        Vector3 arrivePosition = arrivePoint.position;
+        arrivePosition.y = transform.position.y;
 
         Vector3 offset = targetEnemy.transform.position - transform.position;
         offset.y = 0f;
@@ -227,7 +235,7 @@ public class SimplePlayer : MonoBehaviour
 
             transform.position = Vector3.MoveTowards(
                 transform.position,
-                targetPosition,
+                arrivePosition,
                 currentSpeed * Time.deltaTime
             );
 
@@ -240,19 +248,19 @@ public class SimplePlayer : MonoBehaviour
             return;
         }
 
-        if(currentPointDistance <= arrivalDistance)
+        if (currentPointDistance <= arrivalDistance)
         {
             bIsApproaching = false;
         }
 
-        Debug.Log("암살 포인트 도착");
+        Debug.Log("패링 포인트 도착");
 
-        Vector3 finalPosition = TargetPoint.position;
+        Vector3 finalPosition = arrivePoint.position;
         finalPosition.y = transform.position.y;
 
         transform.SetPositionAndRotation(
             finalPosition,
-            TargetPoint.rotation
+            arrivePoint.rotation
         );
 
         animator.applyRootMotion = true;
@@ -262,7 +270,7 @@ public class SimplePlayer : MonoBehaviour
         animator.SetFloat("MoveY", 0f);
 
         targetEnemy.GetComponent<CapsuleCollider>().isTrigger = true;
-        targetEnemy.Die();
+        targetEnemy.StartAttack();
     }
 
     public bool Crosshair()
@@ -278,7 +286,7 @@ public class SimplePlayer : MonoBehaviour
         detectionDistance, detectionMask,
         QueryTriggerInteraction.Ignore))
         {
-            
+
             return hit.collider.GetComponentInParent<SimpleEnemy>() != null;
         }
 
@@ -301,10 +309,10 @@ public class SimplePlayer : MonoBehaviour
             currentEnemyDistance = float.PositiveInfinity;
         }
 
-        if (TargetPoint != null)
+        if (arrivePoint != null)
         {
             Vector3 pointOffset =
-                TargetPoint.position - transform.position;
+                arrivePoint.position - transform.position;
 
             pointOffset.y = 0f;
 
@@ -313,6 +321,19 @@ public class SimplePlayer : MonoBehaviour
         else
         {
             currentPointDistance = float.PositiveInfinity;
+        }
+    }
+
+    public void OnAttacked()
+    {
+        animator.SetTrigger("Attacked");
+    }
+
+    public void FinishAttackHit()
+    {
+        if (targetEnemy != null)
+        {
+            targetEnemy.Die();
         }
     }
 }
