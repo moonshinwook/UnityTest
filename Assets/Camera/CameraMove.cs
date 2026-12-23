@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class CameraMove : MonoBehaviour
 {
-    [SerializeField] private Transform MainCamera;
+    [SerializeField] private Camera MainCamera;
     [SerializeField] private Transform target;
     [SerializeField] private Vector3 offset = new Vector3(0.5f, 0f, -3f);
     [SerializeField] private float sensitivity = 0.15f;
@@ -83,7 +83,7 @@ public class CameraMove : MonoBehaviour
     {
         Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
 
-        MainCamera.SetPositionAndRotation(
+        MainCamera.transform.SetPositionAndRotation(
             target.position + rotation * offset,
             rotation
         );

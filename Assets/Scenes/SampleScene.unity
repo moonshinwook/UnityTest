@@ -1235,6 +1235,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1873258478}
     - target: {fileID: 3171569881507529382, guid: 93e83d77309ca0b45930ce377b5a6d17, type: 3}
+      propertyPath: mainCamera
+      value: 
+      objectReference: {fileID: 1873258478}
+    - target: {fileID: 3171569881507529382, guid: 93e83d77309ca0b45930ce377b5a6d17, type: 3}
       propertyPath: crosshairUI
       value: 
       objectReference: {fileID: 456175473}
@@ -1262,6 +1266,10 @@ PrefabInstance:
       propertyPath: AssassinationRange
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 3171569881507529382, guid: 93e83d77309ca0b45930ce377b5a6d17, type: 3}
+      propertyPath: assassinationPoint
+      value: 
+      objectReference: {fileID: 2044097988}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

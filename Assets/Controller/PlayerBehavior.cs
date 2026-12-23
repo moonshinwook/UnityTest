@@ -2,26 +2,25 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class SimplePlayer : MonoBehaviour
 {
     [SerializeField] private Animator animator;
     [SerializeField] private float moveSpeed = 2.5f;
     [SerializeField] private float AssassinationRange = 3.5f;
-    [SerializeField] private Transform cameraTransform;
+    [SerializeField] private Camera mainCamera;
     [SerializeField] private SimpleEnemy targetEnemy;
-    [SerializeField] private Transform AssassinationPoint;
+    [SerializeField] private Transform assassinationPoint;
     [SerializeField] private GameObject crosshairUI;
-    [SerializeField] private Camera aimCamera;
+    [SerializeField] private float currentEnemyDistance;
+    [SerializeField] private float arrivalDistance = 0.15f;
+    [SerializeField] private float currentPointDistance;
+    [SerializeField, Range(0f, 1f)] public float matchEndTime = 0.1f;
+    private Keyboard keyboard = Keyboard.current;
     private float detectionDistance = 20f;
     private LayerMask detectionMask = ~0;
-    [SerializeField, Range(0f, 1f)] public float MatchEndTime = 0.1f;
     private float rotationSpeed = 600f;
-    private Keyboard keyboard = Keyboard.current;
-    [SerializeField] private float currentEnemyDistance;
-    [SerializeField] private float currentPointDistance;
-
-    [SerializeField] private float arrivalDistance = 0.15f;
     private bool bIsApproaching = false;
     private Image crosshairImage;
     private Color defaultCrosshairColor;
@@ -46,11 +45,19 @@ public class SimplePlayer : MonoBehaviour
             return;
         }
 
+
+
         animator.applyRootMotion = false;
     }
 
     private void Update()
     {
+        if (keyboard.f5Key.wasPressedThisFrame)
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
         UpdateDistance();
         bool isEnemyDetected = Crosshair();
 
@@ -76,7 +83,7 @@ public class SimplePlayer : MonoBehaviour
                 AnimatorStateInfo state =
                     animator.GetCurrentAnimatorStateInfo(0);
 
-                if (state.normalizedTime < MatchEndTime)
+                if (state.normalizedTime < matchEndTime)
                     MotionWarping();
             }
 
@@ -97,7 +104,7 @@ public class SimplePlayer : MonoBehaviour
 
     public void Move()
     {
-        if (cameraTransform == null)
+        if (mainCamera == null)
         {
             Debug.LogError("Camera Transform에 Main Camera를 연결해 주세요.", this);
             enabled = false;
@@ -113,7 +120,7 @@ public class SimplePlayer : MonoBehaviour
         float x = keyboard.aKey.isPressed ? -1f : keyboard.dKey.isPressed ? 1f : 0f;
         float z = keyboard.wKey.isPressed ? 1f : keyboard.sKey.isPressed ? -1f : 0f;
 
-        Quaternion cameraYaw = Quaternion.Euler(0f, cameraTransform.eulerAngles.y, 0f);
+        Quaternion cameraYaw = Quaternion.Euler(0f, mainCamera.transform.eulerAngles.y, 0f);
         Vector2 input = Vector2.ClampMagnitude(new Vector2(x, z), 1f);
         Vector3 moveDirection = cameraYaw * new Vector3(input.x, 0f, input.y);
 
@@ -148,7 +155,7 @@ public class SimplePlayer : MonoBehaviour
     public void TryAssassination()
     {
 
-        if (targetEnemy == null || AssassinationPoint == null)
+        if (targetEnemy == null || assassinationPoint == null)
         {
             Debug.LogError("Target Enemy와 Assassination Point를 연결해 주세요.", this);
             return;
@@ -179,19 +186,19 @@ public class SimplePlayer : MonoBehaviour
     public void MotionWarping()
     {
         animator.MatchTarget(
-            AssassinationPoint.position,
-            AssassinationPoint.rotation,
+            assassinationPoint.position,
+            assassinationPoint.rotation,
             AvatarTarget.Root,
             new MatchTargetWeightMask(new Vector3(1f, 0f, 1f), 1f),
             0f,
-            MatchEndTime
+            matchEndTime
         );
     }    
 
     public void ApproachToAssassination()
     {
 
-        if (targetEnemy == null || AssassinationPoint == null || moveSpeed <= 0f)
+        if (targetEnemy == null || assassinationPoint == null || moveSpeed <= 0f)
         {
             bIsApproaching = false;
             animator.SetFloat("MoveX", 0f);
@@ -199,7 +206,7 @@ public class SimplePlayer : MonoBehaviour
             return;
         }
 
-        Vector3 targetPosition = AssassinationPoint.position;
+        Vector3 targetPosition = assassinationPoint.position;
         targetPosition.y = transform.position.y;
 
         Vector3 offset = targetEnemy.transform.position - transform.position;
@@ -250,12 +257,12 @@ public class SimplePlayer : MonoBehaviour
 
     public bool Crosshair()
     {
-        if (aimCamera == null)
+        if (mainCamera == null)
         {
             return false;
         }
 
-        Ray ray = aimCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+        Ray ray = mainCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
 
         if (Physics.Raycast(ray, out RaycastHit hit,
         detectionDistance, detectionMask,
@@ -284,10 +291,10 @@ public class SimplePlayer : MonoBehaviour
             currentEnemyDistance = float.PositiveInfinity;
         }
 
-        if (AssassinationPoint != null)
+        if (assassinationPoint != null)
         {
             Vector3 pointOffset =
-                AssassinationPoint.position - transform.position;
+                assassinationPoint.position - transform.position;
 
             pointOffset.y = 0f;
 
