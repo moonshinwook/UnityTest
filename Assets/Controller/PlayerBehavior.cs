@@ -168,13 +168,11 @@ public class SimplePlayer : MonoBehaviour
 
         bIsApproaching = true;
     }
-
     public void EndAssassination()
     {
         animator.applyRootMotion = false;
         animator.SetBool("bIsAssassinating", false);
     }
-
     public void MotionWarping()
     {
         if (targetPoint == null || animator.isMatchingTarget)
@@ -204,7 +202,6 @@ public class SimplePlayer : MonoBehaviour
             matchEndTime
         );
     }
-
     public void ApproachToAssassination()
     {
 
@@ -327,6 +324,16 @@ public class SimplePlayer : MonoBehaviour
     public void OnAttacked()
     {
         animator.SetTrigger("Attacked");
+    }
+
+    public void EndParring()
+    {
+        EndAssassination();
+
+        if (targetEnemy != null)
+        {
+            targetEnemy.GetComponent<CapsuleCollider>().isTrigger = false;
+        }
     }
 
     public void FinishAttackHit()

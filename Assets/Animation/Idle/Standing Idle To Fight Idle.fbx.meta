@@ -34,8 +34,8 @@ ModelImporter:
       name: Standing Idle To Fight Idle
       takeName: mixamo.com
       internalID: -203655887218126122
-      firstFrame: 0
-      lastFrame: 30
+      firstFrame: 22.8
+      lastFrame: 26.9
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
